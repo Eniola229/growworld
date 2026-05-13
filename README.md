@@ -1,8 +1,8 @@
-# 🚀 Booster - Social Media Growth Platform
+# 🚀 GrowWorld - Social Media Growth Platform
 
 <div align="center">
 
-![Booster Logo](https://via.placeholder.com/150x150/4F46E5/FFFFFF?text=BOOSTER)
+![GrowWorld Logo](https://via.placeholder.com/150x150/4F46E5/FFFFFF?text=GrowWorld)
 
 **Amplify Your Social Media Presence**
 
@@ -37,7 +37,7 @@
 
 ## 🎯 About
 
-**Booster** is a comprehensive social media management platform that enables users to enhance their social media presence across multiple platforms. Built with Laravel and modern web technologies, Booster provides a seamless experience for purchasing social media engagement services including followers, likes, views, and more.
+**GrowWorld** is a comprehensive social media management platform that enables users to enhance their social media presence across multiple platforms. Built with Laravel and modern web technologies, GrowWorld provides a seamless experience for purchasing social media engagement services including followers, likes, views, and more.
 
 The platform integrates with professional SMM panel APIs to deliver real, high-quality engagement while maintaining a user-friendly interface and robust security features.
 
@@ -142,8 +142,8 @@ Before you begin, ensure you have the following installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/booster.git
-cd booster
+git clone https://github.com/yourusername/GrowWorld.git
+cd GrowWorld
 ```
 
 ### Step 2: Install Dependencies
@@ -171,7 +171,7 @@ php artisan key:generate
 Edit your `.env` file with your configuration:
 
 ```env
-APP_NAME=Booster
+APP_NAME=GrowWorld
 APP_ENV=production
 APP_KEY=base64:GENERATED_KEY_HERE
 APP_DEBUG=false
@@ -180,7 +180,7 @@ APP_URL=https://yourwebsite.com
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=booster_db
+DB_DATABASE=GrowWorld_db
 DB_USERNAME=your_db_username
 DB_PASSWORD=your_db_password
 
@@ -203,7 +203,7 @@ MAIL_PORT=2525
 MAIL_USERNAME=your_mail_username
 MAIL_PASSWORD=your_mail_password
 MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=noreply@booster.com
+MAIL_FROM_ADDRESS=noreply@GrowWorld.com
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
@@ -400,7 +400,7 @@ POST https://ogaviral.com/api/v2
 ## 📁 Project Structure
 
 ```
-booster/
+GrowWorld/
 ├── app/
 │   ├── Console/
 │   │   └── Commands/
@@ -456,11 +456,11 @@ booster/
 
 ## 🤝 Contributing
 
-We welcome contributions to Booster! Here's how you can help:
+We welcome contributions to GrowWorld! Here's how you can help:
 
 1. **Fork the Repository**
    ```bash
-   git clone https://github.com/yourusername/booster.git
+   git clone https://github.com/yourusername/GrowWorld.git
    ```
 
 2. **Create a Feature Branch**
@@ -507,7 +507,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ```
 MIT License
 
-Copyright (c) 2025 Booster
+Copyright (c) 2025 GrowWorld
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -534,10 +534,10 @@ SOFTWARE.
 
 Need help? Here's how to get support:
 
-- 📧 **Email:** support@booster.com
-- 💬 **Discord:** [Join our community](https://discord.gg/booster)
-- 📖 **Documentation:** [docs.booster.com](https://docs.booster.com)
-- 🐛 **Issues:** [GitHub Issues](https://github.com/yourusername/booster/issues)
+- 📧 **Email:** support@GrowWorld.com
+- 💬 **Discord:** [Join our community](https://discord.gg/GrowWorld)
+- 📖 **Documentation:** [docs.GrowWorld.com](https://docs.GrowWorld.com)
+- 🐛 **Issues:** [GitHub Issues](https://github.com/yourusername/GrowWorld/issues)
 
 ---
 
@@ -553,7 +553,7 @@ Need help? Here's how to get support:
 
 ## 🌟 Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/booster&type=Date)](https://star-history.com/#yourusername/booster&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/GrowWorld&type=Date)](https://star-history.com/#yourusername/GrowWorld&Date)
 
 ---
 
@@ -575,9 +575,9 @@ Need help? Here's how to get support:
 
 <div align="center">
 
-**Made with ❤️ by the Booster Team**
+**Made with ❤️ by the GrowWorld Team**
 
 
-[⬆ Back to Top](#-booster---social-media-growth-platform)
+[⬆ Back to Top](#-GrowWorld---social-media-growth-platform)
 
 </div>
