@@ -3,63 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virextra API Documentation</title>
+    <title>GrowWorld API Documentation</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.7; }
-        
-        .sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: #1a1d2e; border-right: 1px solid #2d3748; overflow-y: auto; padding: 24px 0; z-index: 100; }
-        .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid #2d3748; margin-bottom: 16px; }
-        .sidebar-logo h2 { color: #fff; font-size: 18px; font-weight: 700; }
-        .sidebar-logo span { color: #6366f1; }
-        .sidebar-logo small { color: #718096; font-size: 11px; display: block; margin-top: 2px; }
-        .nav-section { padding: 8px 24px 4px; color: #4a5568; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        .nav-link { display: block; padding: 8px 24px; color: #a0aec0; text-decoration: none; font-size: 13px; transition: all 0.15s; }
-        .nav-link:hover, .nav-link.active { color: #fff; background: #2d3748; border-right: 2px solid #6366f1; }
-        
-        .main { margin-left: 260px; padding: 48px; max-width: 900px; }
-        
-        h1 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-        h2 { font-size: 22px; font-weight: 700; color: #fff; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid #2d3748; }
-        h3 { font-size: 16px; font-weight: 600; color: #e2e8f0; margin: 24px 0 10px; }
-        p { color: #a0aec0; margin-bottom: 16px; font-size: 14px; }
-        
-        .badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-right: 8px; }
-        .badge-post { background: #1a3a2a; color: #48bb78; }
-        .badge-get  { background: #1a2a4a; color: #63b3ed; }
-        
-        .endpoint-card { background: #1a1d2e; border: 1px solid #2d3748; border-radius: 10px; padding: 24px; margin-bottom: 24px; }
-        .endpoint-url  { background: #0f1117; border: 1px solid #2d3748; border-radius: 6px; padding: 12px 16px; font-family: monospace; font-size: 13px; color: #6366f1; margin-bottom: 16px; word-break: break-all; }
-        
-        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
-        th { background: #2d3748; color: #e2e8f0; padding: 10px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-        td { padding: 10px 14px; border-bottom: 1px solid #2d3748; color: #a0aec0; vertical-align: top; }
-        td:first-child { color: #f6ad55; font-family: monospace; font-size: 12px; }
-        .required { color: #fc8181; font-size: 10px; font-weight: 700; background: #2d1515; padding: 1px 5px; border-radius: 3px; }
-        .optional  { color: #68d391; font-size: 10px; font-weight: 700; background: #1a2d1a; padding: 1px 5px; border-radius: 3px; }
-        
-        pre { margin: 0; }
-        code.hljs { border-radius: 8px; padding: 16px; font-size: 12px; }
-        
-        .alert-info { background: #1a2740; border: 1px solid #2b4c7e; border-radius: 8px; padding: 16px; margin-bottom: 24px; color: #90cdf4; font-size: 13px; }
-        .alert-warn { background: #2d2008; border: 1px solid #6b4c00; border-radius: 8px; padding: 16px; margin-bottom: 24px; color: #fbd38d; font-size: 13px; }
-        
-        .base-url-box { background: #1a1d2e; border: 1px solid #6366f1; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
-        .base-url-box span { color: #6366f1; font-weight: 700; font-size: 12px; text-transform: uppercase; }
-        .base-url-box code { color: #e2e8f0; font-size: 14px; font-family: monospace; }
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.7; }
+    
+    .sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: #1a1d2e; border-right: 1px solid #2d3748; overflow-y: auto; padding: 24px 0; z-index: 100; }
+    .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid #2d3748; margin-bottom: 16px; }
+    .sidebar-logo h2 { color: #fff; font-size: 18px; font-weight: 700; }
+    .sidebar-logo span { color: #10b981; }
+    .sidebar-logo small { color: #718096; font-size: 11px; display: block; margin-top: 2px; }
+    .nav-section { padding: 8px 24px 4px; color: #4a5568; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .nav-link { display: block; padding: 8px 24px; color: #a0aec0; text-decoration: none; font-size: 13px; transition: all 0.15s; }
+    .nav-link:hover, .nav-link.active { color: #fff; background: #2d3748; border-right: 2px solid #10b981; }
+    
+    .main { margin-left: 260px; padding: 48px; max-width: 900px; }
+    
+    h1 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    h2 { font-size: 22px; font-weight: 700; color: #fff; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid #2d3748; }
+    h3 { font-size: 16px; font-weight: 600; color: #e2e8f0; margin: 24px 0 10px; }
+    p { color: #a0aec0; margin-bottom: 16px; font-size: 14px; }
+    
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-right: 8px; }
+    .badge-post { background: #1a3a2a; color: #48bb78; }
+    .badge-get  { background: #1a2a4a; color: #63b3ed; }
+    
+    .endpoint-card { background: #1a1d2e; border: 1px solid #2d3748; border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+    .endpoint-url  { background: #0f1117; border: 1px solid #2d3748; border-radius: 6px; padding: 12px 16px; font-family: monospace; font-size: 13px; color: #10b981; margin-bottom: 16px; word-break: break-all; }
+    
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+    th { background: #2d3748; color: #e2e8f0; padding: 10px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 10px 14px; border-bottom: 1px solid #2d3748; color: #a0aec0; vertical-align: top; }
+    td:first-child { color: #f6ad55; font-family: monospace; font-size: 12px; }
+    .required { color: #fc8181; font-size: 10px; font-weight: 700; background: #2d1515; padding: 1px 5px; border-radius: 3px; }
+    .optional  { color: #68d391; font-size: 10px; font-weight: 700; background: #1a2d1a; padding: 1px 5px; border-radius: 3px; }
+    
+    pre { margin: 0; }
+    code.hljs { border-radius: 8px; padding: 16px; font-size: 12px; }
+    
+    .alert-info { background: #1a2740; border: 1px solid #2b4c7e; border-radius: 8px; padding: 16px; margin-bottom: 24px; color: #90cdf4; font-size: 13px; }
+    .alert-warn { background: #2d2008; border: 1px solid #6b4c00; border-radius: 8px; padding: 16px; margin-bottom: 24px; color: #fbd38d; font-size: 13px; }
+    
+    .base-url-box { background: #1a1d2e; border: 1px solid #10b981; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .base-url-box span { color: #10b981; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    .base-url-box code { color: #e2e8f0; font-size: 14px; font-family: monospace; }
 
-        @media (max-width: 768px) {
-            .sidebar { display: none; }
-            .main { margin-left: 0; padding: 24px; }
-        }
-    </style>
+    @media (max-width: 768px) {
+        .sidebar { display: none; }
+        .main { margin-left: 0; padding: 24px; }
+    }
+</style>
 </head>
 <body>
 
 <aside class="sidebar">
     <div class="sidebar-logo">
-        <h2>Virextra <span>API</span></h2>
+        <h2>GrowWorld <span>API</span></h2>
         <small>v2.0 Documentation</small>
         <a href="/api/test" class="btn btn-solid" style="display:inline-flex;align-items:center;gap:0.6rem; color: white;">
            TEST API&nbsp;<i class="fas fa-key"></i>
@@ -84,8 +84,8 @@
 
 <main class="main">
 
-    <h1>Virextra API</h1>
-    <p>Integrate Virextra's SMM services directly into your application, bot, or reseller panel with our simple REST API.</p>
+    <h1>GrowWorld API</h1>
+    <p>Integrate GrowWorld's SMM services directly into your application, bot, or reseller panel with our simple REST API.</p>
 
     <div class="base-url-box">
         <span>Base URL</span>
@@ -329,7 +329,7 @@
     </div>
 
     <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #2d3748; color: #4a5568; font-size: 12px; text-align: center;">
-        Virextra API v2.0 · <a href="{{ route('support.index') }}" style="color: #6366f1;">Contact Support</a>
+        GrowWorld API v2.0 · <a href="{{ route('support.index') }}" style="color: #6366f1;">Contact Support</a>
     </p>
 
 </main>

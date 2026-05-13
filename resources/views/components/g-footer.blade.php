@@ -53,7 +53,7 @@
         <div class="support-modal-body">
             <p class="text-muted mb-4">How would you like to chat with us?</p>
             <div class="support-options">
-                <a href="t.me/Virextrahq" target="_blank" class="support-option">
+<!--                 <a href="https://t.me/+JLM_OtCeBuQ1MjU0" target="_blank" class="support-option">
                     <div class="support-option-icon whatsapp">
                         <i class="feather-message-square"></i>
                     </div>
@@ -61,7 +61,7 @@
                         <h6>Telegram (Recommended) </h6>
                         <p>Chat with us on Telegram </p>
                     </div>
-                </a>
+                </a> -->
                 <a href="#" class="support-option" id="websiteSupport">
                     <div class="support-option-icon">
                         <i class="feather-message-circle"></i>

@@ -1,1529 +1,1074 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virextra — Premium Social Media Growth</title>
-    <meta name="description" content="Boost your social media presence with Virextra. We offer premium, fast, and reliable social media growth services for Instagram, Facebook, TikTok, Twitter, and more." />
-    <meta name="keyword" content="social media growth, buy followers Nigeria, Instagram growth services, TikTok followers, Facebook likes, Twitter engagement, social media marketing Nigeria" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowWorld — Social Media Growth</title>
+<meta name="description" content="GrowWorld — Real followers, real engagement, real growth across every major platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
-        :root {
-            --bg:        #F5F7FF;
-            --bg-2:      #EEF1FA;
-            --bg-3:      #E4E9F5;
-            --surface:   #FFFFFF;
-            --accent:    #2563EB;
-            --electric:  #3B82F6;
-            --gold:      #D97706;
-            --navy:      #0F172A;
-            --navy-2:    #1E293B;
-            --muted:     #64748B;
-            --soft:      #94A3B8;
-            --border:    rgba(37, 99, 235, 0.14);
-            --border-2:  rgba(37, 99, 235, 0.22);
-            --shadow:    0 2px 20px rgba(15, 23, 42, 0.07);
-            --shadow-lg: 0 8px 40px rgba(15, 23, 42, 0.12);
-            --white:     #FFFFFF;
-        }
+:root{
+  --bg:#080A0F;
+  --bg2:#0D1017;
+  --surface:#111520;
+  --surface2:#161B28;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --lime:#C8F135;
+  --lime-dim:#9BBF1F;
+  --text:#F0F2F8;
+  --muted:#6B7A99;
+  --softer:#3A4562;
+  --white:#FFFFFF;
+}
 
-        html { scroll-behavior: smooth; }
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
 
-        body {
-            font-family: 'Syne', sans-serif;
-            background: var(--bg);
-            color: var(--navy);
-            overflow-x: hidden;
-            cursor: none;
-        }
+/* CURSOR */
+.cur{width:8px;height:8px;background:var(--lime);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transition:transform .1s,background .2s;mix-blend-mode:difference}
+.cur-ring{width:32px;height:32px;border:1px solid rgba(200,241,53,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .18s ease}
+.cur-ring.hover{transform:scale(2);border-color:rgba(200,241,53,0.7)}
 
-        /* Subtle paper texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-            opacity: 0.018;
-            pointer-events: none;
-            z-index: 9999;
-        }
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:1.4rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all .4s;
+}
+nav.scrolled{
+  background:rgba(8,10,15,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--white);
+  text-decoration:none;
+  letter-spacing:-0.5px;
+}
+.logo em{color:var(--lime);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:.82rem;font-weight:500;letter-spacing:.5px;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;gap:.8rem;align-items:center}
+.btn{
+  font-family:'Instrument Sans',sans-serif;
+  font-weight:600;font-size:.8rem;
+  padding:.6rem 1.5rem;border-radius:2px;
+  text-decoration:none;cursor:none;border:none;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:all .25s;letter-spacing:.3px;
+}
+.btn-outline{color:var(--muted);background:transparent;border:1px solid var(--softer)}
+.btn-outline:hover{color:var(--text);border-color:var(--border2)}
+.btn-fill{background:var(--lime);color:#080A0F;font-weight:700}
+.btn-fill:hover{background:#D8FF50;transform:translateY(-1px)}
 
-        /* CURSOR */
-        .cursor {
-            width: 10px; height: 10px;
-            background: var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 99999;
-            transition: transform 0.1s;
-            mix-blend-mode: multiply;
-        }
-        .cursor-ring {
-            width: 36px; height: 36px;
-            border: 1.5px solid var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 99998;
-            transition: all 0.15s ease;
-            opacity: 0.35;
-        }
+/* HERO */
+.hero{
+  min-height:100vh;
+  padding:8rem 3rem 5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:4rem;
+  position:relative;
+  overflow:hidden;
+  max-width:1500px;
+  margin:0 auto;
+}
+.hero-bg-grid{
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+  opacity:.4;
+}
+.hero-blob{
+  position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(200,241,53,0.055) 0%,transparent 65%);
+  top:-200px;right:-100px;
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:1}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;color:var(--lime);
+  letter-spacing:2.5px;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.7rem;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp .8s ease forwards .2s;
+}
+.hero-tag span{
+  display:inline-block;width:28px;height:1px;background:var(--lime);
+}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(4.5rem,7.5vw,8.5rem);
+  line-height:.93;
+  font-weight:700;
+  letter-spacing:-2px;
+  color:var(--white);
+  opacity:0;animation:fadeUp 1s ease forwards .4s;
+}
+.hero h1 .hollow{
+  -webkit-text-stroke:1.5px rgba(240,242,248,0.22);
+  color:transparent;
+}
+.hero h1 .accent{color:var(--lime)}
+.hero-sub{
+  color:var(--muted);
+  font-size:1rem;line-height:1.75;
+  max-width:420px;margin-top:2rem;
+  opacity:0;animation:fadeUp .9s ease forwards .6s;
+}
+.hero-ctas{
+  display:flex;gap:1rem;align-items:center;
+  margin-top:2.5rem;
+  opacity:0;animation:fadeUp .9s ease forwards .75s;
+}
+.btn-hero{padding:.9rem 2.2rem;font-size:.88rem}
+.hero-proof{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-top:3rem;
+  opacity:0;animation:fadeUp .9s ease forwards .9s;
+}
+.avatar-stack{display:flex}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--bg);
+  margin-right:-10px;
+  font-size:.7rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface2);color:var(--muted);
+}
+.avatar-stack .av1{background:#C8F135;color:#080A0F}
+.avatar-stack .av2{background:#4A9EFF;color:#fff}
+.avatar-stack .av3{background:#FF6B6B;color:#fff}
+.avatar-stack .av4{background:#A78BFA;color:#fff}
+.proof-text{font-size:.8rem;color:var(--muted);line-height:1.4}
+.proof-text strong{color:var(--text);display:block;font-size:.95rem}
 
-        /* NAV */
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%;
-            z-index: 1000;
-            padding: 1.4rem 3rem;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid transparent;
-            transition: all 0.4s;
-        }
-        nav.scrolled {
-            background: rgba(245, 247, 255, 0.94);
-            backdrop-filter: blur(16px);
-            border-color: var(--border);
-            box-shadow: var(--shadow);
-        }
+/* HERO RIGHT */
+.hero-right{
+  position:relative;z-index:1;
+  opacity:0;animation:fadeUp 1s ease forwards .5s;
+}
+.dashboard-mock{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+.db-topbar{
+  padding:.7rem 1rem;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.db-dots{display:flex;gap:.4rem}
+.db-dot{width:9px;height:9px;border-radius:50%}
+.db-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:var(--muted);letter-spacing:1px;
+}
+.db-status{
+  display:flex;align-items:center;gap:.4rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;color:#22C55E;letter-spacing:1px;
+}
+.pulse-dot{
+  width:6px;height:6px;background:#22C55E;border-radius:50%;
+  animation:pulsate 1.5s ease-in-out infinite;
+}
+.db-body{padding:1.2rem}
+.db-stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-bottom:1rem;
+}
+.db-stat{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:6px;padding:.8rem;
+}
+.db-stat-num{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;font-weight:700;
+  line-height:1;color:var(--white);
+  margin-bottom:.2rem;
+}
+.db-stat-num.g{color:var(--lime)}
+.db-stat-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.db-chart{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:6px;padding:1rem;margin-bottom:.8rem;
+}
+.db-chart-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:.8rem;
+}
+.db-chart-title{
+  font-size:.72rem;font-weight:600;color:var(--text);
+}
+.db-chart-badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;color:var(--lime);
+  background:rgba(200,241,53,0.1);
+  border:1px solid rgba(200,241,53,0.2);
+  padding:.15rem .5rem;border-radius:2px;
+}
+.chart-bars{display:flex;align-items:flex-end;gap:3px;height:60px}
+.bar{
+  flex:1;border-radius:2px 2px 0 0;
+  background:var(--softer);
+  transition:background .3s;
+}
+.bar.active{background:var(--lime)}
+.bar:hover{background:rgba(200,241,53,0.6)}
+.db-orders{
+  display:flex;flex-direction:column;gap:.4rem;
+  max-height:130px;overflow:hidden;position:relative;
+}
+.db-orders::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:30px;background:linear-gradient(transparent,var(--surface));
+}
+.order-item{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:5px;padding:.55rem .8rem;
+  display:flex;align-items:center;gap:.8rem;
+  animation:slideOrder .4s ease;
+}
+@keyframes slideOrder{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.order-icon{
+  width:26px;height:26px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;flex-shrink:0;
+}
+.order-info{flex:1;min-width:0}
+.order-name{font-size:.7rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-detail{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:.1rem}
+.order-status{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;padding:.18rem .55rem;
+  border-radius:2px;flex-shrink:0;
+}
+.st-done{background:rgba(34,197,94,0.12);color:#22C55E;border:1px solid rgba(34,197,94,0.2)}
+.st-live{background:rgba(200,241,53,0.1);color:var(--lime);border:1px solid rgba(200,241,53,0.2)}
+.st-queue{background:rgba(107,122,153,0.1);color:var(--muted);border:1px solid rgba(107,122,153,0.2)}
 
-        .logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.9rem;
-            letter-spacing: 3px;
-            color: var(--navy);
-            text-decoration: none;
-        }
-        .logo span { color: var(--accent); }
+/* TICKER */
+.ticker-section{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;padding:.85rem 0;
+  background:var(--bg2);
+  position:relative;z-index:1;
+}
+.ticker-inner{display:flex;width:max-content;animation:tick 28s linear infinite}
+.t-item{
+  display:inline-flex;align-items:center;gap:.8rem;
+  padding:0 2rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:1px;
+  color:var(--softer);text-transform:uppercase;
+  white-space:nowrap;
+}
+.t-item b{color:var(--lime)}
+.t-sep{color:var(--softer);font-size:.4rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        .nav-links {
-            display: flex; gap: 2.5rem; list-style: none;
-        }
-        .nav-links a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--navy); }
+/* STATS ROW */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  max-width:1200px;margin:0 auto;
+  border-bottom:1px solid var(--border);
+  position:relative;z-index:1;
+}
+.stat-col{
+  padding:4rem 3rem;
+  border-right:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.stat-col:last-child{border-right:none}
+.stat-col::before{
+  content:'';position:absolute;
+  bottom:0;left:0;width:100%;height:3px;
+  background:var(--lime);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s ease;
+}
+.stat-col:hover::before{transform:scaleX(1)}
+.stat-big{
+  font-family:'Fraunces',serif;
+  font-size:4.5rem;font-weight:700;
+  line-height:1;color:var(--white);
+}
+.stat-big em{color:var(--lime);font-style:normal}
+.stat-desc{
+  color:var(--muted);
+  font-size:.78rem;letter-spacing:1.5px;
+  text-transform:uppercase;margin-top:.6rem;
+  font-weight:500;
+}
 
-        .nav-btns { display: flex; gap: 1rem; align-items: center; }
+/* FEATURES */
+.features-section{
+  padding:8rem 3rem;
+  max-width:1200px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;color:var(--lime);
+  letter-spacing:2.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:3.5rem;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
+.features-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:700;line-height:1.05;
+  color:var(--white);letter-spacing:-1.5px;
+  margin-bottom:5rem;
+  max-width:600px;
+}
+.feat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+}
+.feat-card{
+  background:var(--bg);
+  padding:2.5rem 2rem;
+  position:relative;
+  overflow:hidden;
+  transition:background .3s;
+}
+.feat-card:hover{background:var(--surface)}
+.feat-n{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:var(--softer);
+  letter-spacing:2px;margin-bottom:1.5rem;
+}
+.feat-icon-wrap{
+  width:44px;height:44px;
+  border:1px solid var(--border2);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+  font-size:1.1rem;
+  transition:border-color .3s,background .3s;
+}
+.feat-card:hover .feat-icon-wrap{border-color:rgba(200,241,53,0.3);background:rgba(200,241,53,0.06)}
+.feat-card h3{
+  font-size:1rem;font-weight:700;
+  color:var(--text);margin-bottom:.7rem;
+}
+.feat-card p{
+  font-size:.85rem;color:var(--muted);
+  line-height:1.65;font-weight:400;
+}
+.feat-accent-line{
+  position:absolute;bottom:0;left:0;
+  width:0;height:2px;background:var(--lime);
+  transition:width .4s ease;
+}
+.feat-card:hover .feat-accent-line{width:100%}
 
-        .btn {
-            font-family: 'Syne', sans-serif;
-            font-weight: 700;
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 0.7rem 1.8rem;
-            border-radius: 4px;
-            text-decoration: none;
-            cursor: none;
-            border: none;
-            display: inline-block;
-            transition: all 0.3s;
-        }
-        .btn-ghost {
-            color: var(--muted);
-            background: transparent;
-            border: 1px solid rgba(100, 116, 139, 0.3);
-        }
-        .btn-ghost:hover { color: var(--navy); border-color: var(--navy); }
-        .btn-solid {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28);
-        }
-        .btn-solid:hover {
-            background: var(--electric);
-            box-shadow: 0 6px 28px rgba(59, 130, 246, 0.38);
-            transform: translateY(-2px);
-        }
+/* PLATFORMS */
+.platforms-section{
+  padding:8rem 3rem;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  position:relative;z-index:1;
+}
+.platforms-inner{max-width:1200px;margin:0 auto}
+.platforms-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:end;
+  margin-bottom:4rem;
+}
+.platforms-header h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:700;line-height:1.05;
+  color:var(--white);letter-spacing:-1px;
+}
+.platforms-header p{
+  color:var(--muted);font-size:.92rem;
+  line-height:1.7;padding-top:1rem;
+  border-top:1px solid var(--border);
+}
 
-        /* HERO */
-        .hero {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            padding: 9rem 3rem 5rem;
-            position: relative;
-            overflow: hidden;
-            gap: 4rem;
-        }
+.plat-marquee{overflow:hidden;position:relative}
+.plat-marquee::before,.plat-marquee::after{
+  content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
+}
+.plat-marquee::before{left:0;background:linear-gradient(to right,var(--bg2),transparent)}
+.plat-marquee::after{right:0;background:linear-gradient(to left,var(--bg2),transparent)}
+.plat-track{display:flex;gap:12px;width:max-content;animation:platScroll 20s linear infinite}
+.plat-track:hover{animation-play-state:paused}
+.plat-pill{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:.65rem 1.3rem;
+  display:flex;align-items:center;gap:.6rem;
+  white-space:nowrap;
+  transition:border-color .3s;
+}
+.plat-pill:hover{border-color:rgba(200,241,53,0.3)}
+.plat-pill i{font-size:1rem;color:var(--muted)}
+.plat-pill span{
+  font-size:.75rem;font-weight:600;
+  color:var(--muted);letter-spacing:.3px;
+}
+@keyframes platScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        /* Subtle dot grid */
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(circle, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
-            background-size: 36px 36px;
-            pointer-events: none;
-            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-        }
+/* RESELLER / API */
+.dev-section{
+  padding:8rem 3rem;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--border);
+  z-index:1;
+}
+.dev-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 50%,rgba(200,241,53,0.04),transparent);
+  pointer-events:none;
+}
+.dev-inner{max-width:1200px;margin:0 auto}
+.dev-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  margin-top:4rem;
+}
+.dev-card{
+  background:var(--bg);
+  padding:3rem;
+  transition:background .3s;
+}
+.dev-card:hover{background:var(--surface)}
+.dev-card-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:var(--muted);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.dev-card h3{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;font-weight:700;
+  color:var(--white);margin-bottom:1rem;
+  letter-spacing:-.5px;
+}
+.dev-card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:2rem}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem}
+.check-list li{
+  display:flex;align-items:center;gap:.75rem;
+  color:var(--muted);font-size:.85rem;
+}
+.check-list li::before{
+  content:'↗';color:var(--lime);font-weight:700;font-size:.9rem;flex-shrink:0;
+}
+.code-block{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:6px;padding:1.2rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;line-height:1.9;
+  margin-bottom:2rem;overflow-x:auto;
+}
+.c-comment{color:var(--softer)}
+.c-method{color:#FF6B9D}
+.c-url{color:#4A9EFF}
+.c-key{color:var(--muted)}
+.c-val{color:var(--lime)}
+.dev-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn-dim{
+  background:rgba(200,241,53,0.06);
+  color:var(--lime-dim);
+  border:1px solid rgba(200,241,53,0.15);
+  font-size:.78rem;padding:.55rem 1.2rem;
+}
+.btn-dim:hover{background:rgba(200,241,53,0.12);border-color:rgba(200,241,53,0.3)}
 
-        .hero-glow {
-            position: absolute;
-            width: 800px; height: 800px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.09) 0%, transparent 70%);
-            top: -200px; right: -200px;
-            pointer-events: none;
-        }
-        .hero-glow-2 {
-            position: absolute;
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
-            bottom: 0; left: 10%;
-            pointer-events: none;
-        }
+/* CTA */
+.cta-section{
+  padding:10rem 3rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--border);
+  background:var(--bg2);
+  z-index:1;
+}
+.cta-bg{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:900px;height:400px;
+  background:radial-gradient(ellipse,rgba(200,241,53,0.08),transparent 65%);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(4rem,9vw,9rem);
+  font-weight:700;line-height:.9;
+  letter-spacing:-3px;color:var(--white);
+  margin-bottom:2rem;position:relative;z-index:1;
+}
+.cta-section h2 .hollow{
+  -webkit-text-stroke:1px rgba(240,242,248,0.18);
+  color:transparent;
+}
+.cta-section p{
+  color:var(--muted);font-size:1rem;
+  max-width:420px;margin:0 auto 3rem;
+  line-height:1.7;position:relative;z-index:1;
+}
+.cta-section .btn{position:relative;z-index:1}
+.cta-note{
+  margin-top:1.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;color:var(--softer);
+  letter-spacing:1.5px;position:relative;z-index:1;
+}
 
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+/* FOOTER */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:5rem 3rem 2rem;
+  position:relative;z-index:1;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:4rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:2rem;
+}
+.footer-brand-name{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--white);margin-bottom:1rem;
+  display:block;text-decoration:none;
+}
+.footer-brand-name em{color:var(--lime);font-style:normal}
+.footer-brand p{color:var(--muted);font-size:.85rem;line-height:1.65;max-width:270px;margin-bottom:1.5rem}
+.socials{display:flex;gap:.5rem}
+.soc-link{
+  width:36px;height:36px;
+  border:1px solid var(--border);border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.85rem;
+  transition:all .25s;
+}
+.soc-link:hover{border-color:var(--lime);color:var(--lime)}
+.footer-col h5{
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text);margin-bottom:1.2rem;font-weight:700;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.footer-col a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;color:var(--softer);
+  letter-spacing:.5px;
+}
 
-        .hero-eyebrow {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--accent);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            opacity: 0;
-            animation: rise 0.8s ease forwards 0.3s;
-        }
-        .hero-eyebrow::before {
-            content: '';
-            display: inline-block;
-            width: 40px; height: 1.5px;
-            background: var(--accent);
-        }
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulsate{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(34,197,94,0)}}
 
-        .hero h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(5rem, 8vw, 9rem);
-            line-height: 0.92;
-            letter-spacing: -1px;
-            color: var(--navy);
-            opacity: 0;
-            animation: rise 1s ease forwards 0.5s;
-        }
-        .hero h1 .outline {
-            -webkit-text-stroke: 2px rgba(15, 23, 42, 0.2);
-            color: transparent;
-        }
-        .hero h1 .blue { color: var(--accent); }
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
 
-        .hero-desc {
-            color: var(--muted);
-            font-size: 1.05rem;
-            line-height: 1.75;
-            font-weight: 400;
-            margin-top: 1.8rem;
-            max-width: 420px;
-            opacity: 0;
-            animation: rise 1s ease forwards 0.7s;
-        }
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding:7rem 2rem 4rem}
+  .hero-right{display:none}
+  .stats-row{grid-template-columns:1fr}
+  .stat-col{border-right:none;border-bottom:1px solid var(--border);padding:2.5rem 2rem}
+  .feat-grid{grid-template-columns:1fr}
+  .platforms-header{grid-template-columns:1fr}
+  .dev-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none}
+  .features-section,.platforms-section,.dev-section,.cta-section{padding:5rem 1.5rem}
+}
+@media(max-width:600px){
+  footer{padding:3rem 1.5rem 2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-section h2{letter-spacing:-2px}
+}
 
-        .hero-actions {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-top: 2.5rem;
-            opacity: 0;
-            animation: rise 1s ease forwards 0.9s;
-        }
-
-        .btn-large {
-            padding: 1rem 2.5rem;
-            font-size: 0.9rem;
-        }
-
-        /* HERO RIGHT */
-        .hero-right {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            animation: rise 1s ease forwards 0.6s;
-        }
-
-        .social-panel {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-        }
-
-        .social-cards-scroll {
-            max-height: 340px;
-            overflow: hidden;
-            position: relative;
-            border-radius: 14px;
-        }
-
-        .social-cards-track {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            animation: scrollCards 22s linear infinite;
-        }
-        .social-cards-track:hover { animation-play-state: paused; }
-
-        @keyframes scrollCards {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-50%); }
-        }
-
-        .soc-card {
-            background: var(--white);
-            border: 1px solid var(--border-2);
-            border-radius: 14px;
-            padding: 0.9rem 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.9rem;
-            box-shadow: var(--shadow);
-            flex-shrink: 0;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        .soc-card:hover {
-            border-color: var(--electric);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .soc-card-icon {
-            width: 40px; height: 40px;
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-        .ig-bg { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .tt-bg { background: #111; }
-        .yt-bg { background: #FF0000; }
-        .tw-bg { background: #1DA1F2; }
-        .fb-bg { background: #1877F2; }
-        .sp-bg { background: #1DB954; }
-        .tg-bg { background: #0088cc; }
-        .wa-bg { background: #25D366; }
-        .li-bg { background: #0A66C2; }
-
-        .soc-card-info { flex: 1; min-width: 0; }
-        .soc-card-name {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 0.1rem;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .soc-card-handle {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.62rem;
-            color: var(--soft);
-            letter-spacing: 0.5px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .soc-card-right {
-            text-align: right;
-            flex-shrink: 0;
-            display: flex; flex-direction: column;
-            align-items: flex-end; gap: 0.2rem;
-        }
-        .soc-card-count {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.4rem; line-height: 1;
-            color: var(--navy);
-        }
-        .soc-card-count.green { color: #059669; }
-        .soc-card-count.gold  { color: var(--gold); }
-        .soc-card-metric {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.58rem;
-            color: var(--soft);
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .soc-card-country {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.55rem;
-            color: #059669; letter-spacing: 0.5px;
-            display: flex; align-items: center; gap: 0.3rem;
-        }
-        .soc-card-country::before { content: '▲'; font-size: 0.45rem; }
-
-        /* Fade edges */
-        .social-cards-scroll::before,
-        .social-cards-scroll::after {
-            content: '';
-            position: absolute;
-            left: 0; right: 0; height: 50px; z-index: 2; pointer-events: none;
-        }
-        .social-cards-scroll::before { top: 0; background: linear-gradient(to bottom, var(--bg), transparent); }
-        .social-cards-scroll::after  { bottom: 0; background: linear-gradient(to top, var(--bg), transparent); }
-
-        /* Orbit icons */
-        .orbit-icons {
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none; z-index: -1;
-        }
-        .orbit-icon {
-            position: absolute;
-            width: 38px; height: 38px;
-            border-radius: 10px;
-            background: var(--white);
-            border: 1px solid var(--border-2);
-            box-shadow: var(--shadow);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-            color: var(--muted);
-        }
-        .orbit-icon:nth-child(1) { top: 2%; left: 40%; animation: orbit1 8s ease-in-out infinite; }
-        .orbit-icon:nth-child(2) { top: 20%; right: -8%; animation: orbit2 9s ease-in-out infinite; }
-        .orbit-icon:nth-child(3) { top: 55%; right: -10%; animation: orbit3 7s ease-in-out infinite; }
-        .orbit-icon:nth-child(4) { bottom: 5%; right: 20%; animation: orbit1 10s ease-in-out infinite 1s; }
-        .orbit-icon:nth-child(5) { bottom: 15%; left: -8%; animation: orbit2 8s ease-in-out infinite 2s; }
-        .orbit-icon:nth-child(6) { top: 38%; left: -10%; animation: orbit3 9s ease-in-out infinite 0.5s; }
-
-        @keyframes orbit1 {
-            0%,100% { transform: translate(0,0) rotate(0deg); }
-            33%      { transform: translate(8px,-10px) rotate(5deg); }
-            66%      { transform: translate(-5px,8px) rotate(-3deg); }
-        }
-        @keyframes orbit2 {
-            0%,100% { transform: translate(0,0); }
-            50%      { transform: translate(-10px,-8px); }
-        }
-        @keyframes orbit3 {
-            0%,100% { transform: translate(0,0) scale(1); }
-            50%      { transform: translate(6px,10px) scale(1.05); }
-        }
-
-        .live-badge {
-            position: absolute;
-            top: -14px; right: 0px;
-            background: linear-gradient(135deg, #059669, #047857);
-            color: white;
-            font-family: 'DM Mono', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            display: flex; align-items: center; gap: 0.4rem;
-            box-shadow: 0 4px 14px rgba(5,150,105,0.35);
-            z-index: 3;
-        }
-        .live-dot {
-            width: 6px; height: 6px;
-            background: white; border-radius: 50%;
-            animation: blink 1.2s ease-in-out infinite;
-        }
-        @keyframes blink {
-            0%,100% { opacity: 1; }
-            50%      { opacity: 0.3; }
-        }
-
-        /* ACTIVITY FEED */
-        .activity-feed {
-            margin-top: 1rem;
-            background: var(--white);
-            border: 1px solid var(--border-2);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        .activity-feed-header {
-            padding: 0.6rem 1rem;
-            border-bottom: 1px solid rgba(37,99,235,0.1);
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--bg-2);
-        }
-        .activity-feed-header span {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        .activity-feed-header .green-dot {
-            width: 6px; height: 6px;
-            background: #059669; border-radius: 50%;
-            box-shadow: 0 0 6px #059669;
-            animation: blink 1.5s ease-in-out infinite;
-        }
-        .activity-items {
-            max-height: 115px;
-            overflow: hidden;
-            position: relative;
-        }
-        .activity-track { display: flex; flex-direction: column; }
-        .activity-item {
-            padding: 0.55rem 1rem;
-            display: flex; align-items: center; gap: 0.6rem;
-            border-bottom: 1px solid rgba(37,99,235,0.06);
-            animation: slideInActivity 0.4s ease;
-        }
-        @keyframes slideInActivity {
-            from { opacity: 0; transform: translateX(-10px); }
-            to   { opacity: 1; transform: translateX(0); }
-        }
-        .activity-icon {
-            width: 26px; height: 26px;
-            border-radius: 7px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem;
-            flex-shrink: 0;
-        }
-        .activity-text {
-            flex: 1;
-            font-size: 0.7rem;
-            color: var(--muted);
-            line-height: 1.3;
-        }
-        .activity-text strong { color: var(--navy); font-weight: 700; }
-        .activity-text .hl   { color: #059669; font-weight: 700; }
-        .activity-time {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.55rem;
-            color: var(--soft);
-            flex-shrink: 0;
-        }
-
-        /* Counter bar */
-        .counter-bar {
-            margin-top: 0.75rem;
-            background: var(--white);
-            border: 1px solid var(--border-2);
-            border-radius: 10px;
-            padding: 0.8rem 1.1rem;
-            display: flex; align-items: center; justify-content: space-between;
-            box-shadow: var(--shadow);
-        }
-
-        .scroll-hint {
-            position: absolute; bottom: 2.5rem; left: 50%;
-            transform: translateX(-50%);
-            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-            opacity: 0;
-            animation: rise 1s ease forwards 1.2s;
-        }
-        .scroll-hint span {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 2px;
-            color: var(--soft);
-            text-transform: uppercase;
-        }
-        .scroll-line {
-            width: 1px; height: 50px;
-            background: linear-gradient(to bottom, var(--accent), transparent);
-            animation: pulse-line 2s ease-in-out infinite;
-        }
-        @keyframes pulse-line {
-            0%,100% { opacity: 0.3; }
-            50%      { opacity: 1; }
-        }
-
-        /* TICKER */
-        .ticker-wrap {
-            border-top: 1px solid var(--border-2);
-            border-bottom: 1px solid var(--border-2);
-            background: var(--white);
-            overflow: hidden;
-            padding: 0.9rem 0;
-        }
-        .ticker {
-            display: flex;
-            width: max-content;
-            animation: ticker 30s linear infinite;
-        }
-        .ticker-item {
-            display: flex; align-items: center; gap: 1rem;
-            padding: 0 2rem;
-            font-family: 'DM Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            color: var(--soft);
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        .ticker-item .dot { color: var(--accent); font-size: 0.5rem; }
-        @keyframes ticker {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-50%); }
-        }
-
-        /* STATS */
-        .stats-section {
-            padding: 6rem 3rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-        }
-        .stat-item {
-            padding: 3rem;
-            border-right: 1px solid var(--border-2);
-            position: relative;
-        }
-        .stat-item:last-child { border-right: none; }
-        .stat-num {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 5rem; line-height: 1;
-            color: var(--navy);
-            margin-bottom: 0.5rem;
-        }
-        .stat-num span { color: var(--accent); }
-        .stat-label {
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-            font-weight: 600;
-        }
-        .stat-item::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 3rem; right: 3rem;
-            height: 1px; background: var(--border-2);
-        }
-
-        /* FEATURES */
-        .features {
-            padding: 6rem 3rem;
-            background: var(--white);
-            border-top: 1px solid var(--border-2);
-            border-bottom: 1px solid var(--border-2);
-        }
-        .features-inner { max-width: 1400px; margin: 0 auto; }
-
-        .section-tag {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 3rem;
-            display: flex; align-items: center; gap: 1rem;
-        }
-        .section-tag::before {
-            content: '';
-            display: inline-block;
-            width: 30px; height: 1.5px;
-            background: var(--accent);
-        }
-
-        .features-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--border-2);
-            border: 1px solid var(--border-2);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .feat-card {
-            background: var(--white);
-            padding: 3rem;
-            transition: background 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .feat-card:hover { background: var(--bg); }
-        .feat-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 3px; height: 0;
-            background: var(--accent);
-            transition: height 0.4s;
-        }
-        .feat-card:hover::before { height: 100%; }
-
-        .feat-num {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--soft);
-            letter-spacing: 2px;
-            margin-bottom: 1.5rem;
-        }
-        .feat-icon {
-            font-size: 1.5rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-        }
-        .feat-card h3 {
-            font-size: 1.2rem; font-weight: 800;
-            margin-bottom: 0.8rem;
-            color: var(--navy);
-        }
-        .feat-card p {
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.65;
-            font-weight: 400;
-        }
-
-        /* PLATFORMS */
-        .platforms-section {
-            padding: 6rem 3rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .platforms-header {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            margin-bottom: 4rem;
-            border-bottom: 1px solid var(--border-2);
-            padding-bottom: 2rem;
-        }
-        .platforms-header h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 6vw, 5rem); line-height: 1;
-            color: var(--navy);
-        }
-        .platforms-header p {
-            color: var(--muted);
-            font-size: 0.9rem; max-width: 300px;
-            text-align: right; line-height: 1.6;
-        }
-
-        .platforms-grid {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            gap: 1px;
-            background: var(--border-2);
-            border: 1px solid var(--border-2);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .platform-cell {
-            background: var(--white);
-            padding: 2rem 1rem;
-            display: flex; flex-direction: column;
-            align-items: center; gap: 0.6rem;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-        .platform-cell:hover { background: var(--bg-2); }
-        .platform-cell i {
-            font-size: 1.6rem;
-            color: var(--soft);
-            transition: color 0.3s;
-        }
-        .platform-cell:hover i { color: var(--accent); }
-        .platform-cell span {
-            font-size: 0.65rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--soft);
-            font-weight: 600;
-            font-family: 'DM Mono', monospace;
-        }
-
-        /* PARTNER */
-        .partner-section {
-            padding: 6rem 3rem;
-            background: var(--bg-2);
-            border-top: 1px solid var(--border-2);
-        }
-        .partner-inner {
-            max-width: 1400px; margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem; align-items: center;
-        }
-        .partner-left h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 5vw, 4.5rem);
-            line-height: 1.0; margin: 1rem 0 1.5rem;
-            color: var(--navy);
-        }
-        .partner-left p {
-            color: var(--muted);
-            line-height: 1.7; font-size: 0.95rem;
-            margin-bottom: 2rem;
-        }
-        .partner-badges {
-            display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem;
-        }
-        .badge {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 0.4rem 0.9rem;
-            border: 1px solid var(--border-2);
-            border-radius: 3px;
-            color: var(--muted);
-            background: var(--white);
-        }
-        .partner-right { position: relative; }
-        .partner-card {
-            background: var(--white);
-            border: 1px solid var(--border-2);
-            border-radius: 12px;
-            padding: 3rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-        }
-        .partner-card::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: radial-gradient(circle at top right, rgba(37,99,235,0.04), transparent 60%);
-            pointer-events: none;
-        }
-        .partner-logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 3.5rem; letter-spacing: 4px;
-            color: var(--navy); margin-bottom: 0.5rem;
-        }
-        .partner-logo span { color: var(--accent); }
-        .partner-card p {
-            color: var(--muted);
-            font-size: 0.85rem; line-height: 1.6; margin-bottom: 2rem;
-        }
-        .partner-card .btn-solid { width: 100%; text-align: center; }
-
-        /* CTA */
-        .cta-section {
-            padding: 8rem 3rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            background: var(--navy);
-        }
-        .cta-section::before {
-            content: '';
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 900px; height: 600px;
-            background: radial-gradient(ellipse, rgba(37,99,235,0.18) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .cta-section h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(4rem, 10vw, 9rem);
-            line-height: 0.9; letter-spacing: -1px;
-            margin-bottom: 2rem;
-            color: #fff;
-        }
-        .cta-section h2 .outline {
-            -webkit-text-stroke: 1px rgba(255,255,255,0.25);
-            color: transparent;
-        }
-        .cta-section p {
-            color: #94A3B8;
-            font-size: 1rem;
-            max-width: 450px; margin: 0 auto 3rem;
-            line-height: 1.7;
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--navy-2);
-            border-top: 1px solid rgba(255,255,255,0.07);
-            padding: 4rem 3rem 2rem;
-        }
-        .footer-top {
-            max-width: 1400px; margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 4rem;
-            padding-bottom: 3rem;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-        }
-        .footer-brand .logo-text {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem; letter-spacing: 3px;
-            margin-bottom: 1rem; display: block;
-            color: #fff;
-        }
-        .footer-brand .logo-text span { color: var(--electric); }
-        .footer-brand p {
-            color: #64748B;
-            font-size: 0.88rem; line-height: 1.65;
-            max-width: 280px; margin-bottom: 1.5rem;
-        }
-        .footer-socials { display: flex; gap: 0.6rem; }
-        .soc-btn {
-            width: 38px; height: 38px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 4px;
-            display: flex; align-items: center; justify-content: center;
-            color: #64748B;
-            text-decoration: none; font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-        .soc-btn:hover { border-color: var(--electric); color: var(--electric); }
-
-        .footer-col h4 {
-            font-size: 0.7rem; letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #fff; margin-bottom: 1.5rem; font-weight: 700;
-        }
-        .footer-col ul { list-style: none; }
-        .footer-col li { margin-bottom: 0.8rem; }
-        .footer-col a {
-            color: #64748B; text-decoration: none;
-            font-size: 0.88rem; transition: color 0.3s;
-        }
-        .footer-col a:hover { color: #fff; }
-        .footer-col .contact-item {
-            color: #64748B;
-            font-size: 0.85rem;
-            display: flex; align-items: flex-start;
-            gap: 0.6rem; margin-bottom: 0.8rem;
-        }
-        .footer-col .contact-item i { color: var(--electric); margin-top: 2px; flex-shrink: 0; }
-
-        .footer-bottom {
-            max-width: 1400px; margin: 2rem auto 0;
-            display: flex; justify-content: space-between;
-            align-items: center; flex-wrap: wrap; gap: 1rem;
-        }
-        .footer-bottom p {
-            color: #475569;
-            font-size: 0.78rem;
-            font-family: 'DM Mono', monospace;
-        }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .reveal {
-            opacity: 0; transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* ─── RESPONSIVE ─── */
-        @media (max-width: 900px) {
-            nav { padding: 1.2rem 1.5rem; }
-            .nav-links { display: none; }
-            .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
-            .hero h1 { font-size: clamp(3.5rem, 14vw, 7rem); }
-            .hero-right { display: none; }
-            .stats-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
-            .stat-item { border-right: none; border-bottom: 1px solid var(--border-2); padding: 2rem 1.5rem; }
-            .features { padding: 4rem 1.5rem; }
-            .features-layout { grid-template-columns: 1fr; }
-            .platforms-section { padding: 4rem 1.5rem; }
-            .platforms-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-            .platforms-header p { text-align: left; }
-            .platforms-grid { grid-template-columns: repeat(4, 1fr); }
-            .partner-section { padding: 4rem 1.5rem; }
-            .partner-inner { grid-template-columns: 1fr; gap: 3rem; }
-            .cta-section { padding: 5rem 1.5rem; }
-            footer { padding: 3rem 1.5rem 2rem; }
-            .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
-            .footer-bottom { flex-direction: column; align-items: flex-start; }
-        }
-        @media (max-width: 500px) {
-            .platforms-grid { grid-template-columns: repeat(3, 1fr); }
-            .footer-top { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 600px) {
-            /* Stack header text left on mobile */
-            .reseller-hdr-p { text-align: left !important; max-width: 100% !important; }
-            /* Section padding */
-            .reseller-section { padding: 4rem 1.2rem !important; }
-        }
-        </style>
+/* ICON SUBSTITUTES */
+.ico{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+</style>
 </head>
 <body>
 
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="hero-bg-grid"></div>
 
-    <nav id="nav">
-        <a href="#" class="logo">Vir<span>extra</span></a>
-        <ul class="nav-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#platforms">Platforms</a></li>
-            <li><a href="{{ route('api.docs') }}">Api</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="nav-btns">
-            <a href="/login" class="btn btn-ghost">Login</a>
-            <a href="/register" class="btn btn-solid">Get Started</a>
-        </div>
-    </nav>
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Grow<em>World</em></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#dev">API</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/login" class="btn btn-outline">Log in</a>
+    <a href="/register" class="btn btn-fill">Get Started →</a>
+  </div>
+</nav>
 
-    <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-glow-2"></div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
 
-        <div class="hero-left">
-            <div class="hero-eyebrow">Premium Social Media Growth</div>
-            <h1>
-                Grow<br>
-                <span class="outline">Your</span><br>
-                <span class="blue">Audience</span>
-            </h1>
-            <p class="hero-desc">
-                Boost your Instagram, TikTok, YouTube and more.
-                Real engagement, instant delivery — built for creators worldwide who mean business.
-            </p>
-            <div class="hero-actions">
-                <a href="/register" class="btn btn-solid btn-large">Start Growing</a>
-                <a href="#features" class="btn btn-ghost btn-large">See How</a>
-            </div>
-        </div>
-
-        <div class="hero-right">
-            <div class="social-panel">
-                <div class="orbit-icons">
-                    <div class="orbit-icon"><i class="fab fa-spotify"></i></div>
-                    <div class="orbit-icon"><i class="fab fa-telegram"></i></div>
-                    <div class="orbit-icon"><i class="fab fa-linkedin"></i></div>
-                    <div class="orbit-icon"><i class="fab fa-snapchat"></i></div>
-                    <div class="orbit-icon"><i class="fab fa-discord"></i></div>
-                    <div class="orbit-icon"><i class="fab fa-pinterest"></i></div>
-                </div>
-
-                <div class="live-badge">
-                    <div class="live-dot"></div>
-                    Live Boosting
-                </div>
-
-                <div class="social-cards-scroll">
-                    <div class="social-cards-track" id="cardsTrack"></div>
-                </div>
-
-                <div class="activity-feed">
-                    <div class="activity-feed-header">
-                        <span>Live Activity</span>
-                        <div class="green-dot"></div>
-                    </div>
-                    <div class="activity-items">
-                        <div class="activity-track" id="activityTrack"></div>
-                    </div>
-                </div>
-
-                <div class="counter-bar">
-                    <div style="display:flex;align-items:center;gap:0.6rem;">
-                        <div style="width:8px;height:8px;background:#059669;border-radius:50%;box-shadow:0 0 8px rgba(5,150,105,0.5);"></div>
-                        <span style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;">Orders completed today</span>
-                    </div>
-                    <span id="order-counter" style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#059669;">2,247</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="scroll-hint">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <div class="ticker-wrap">
-        <div class="ticker">
-            <div class="ticker-item"><span class="dot">●</span> Instagram Followers</div>
-            <div class="ticker-item"><span class="dot">●</span> TikTok Likes</div>
-            <div class="ticker-item"><span class="dot">●</span> YouTube Views</div>
-            <div class="ticker-item"><span class="dot">●</span> Facebook Page Likes</div>
-            <div class="ticker-item"><span class="dot">●</span> Twitter Followers</div>
-            <div class="ticker-item"><span class="dot">●</span> Spotify Streams</div>
-            <div class="ticker-item"><span class="dot">●</span> Telegram Members</div>
-            <div class="ticker-item"><span class="dot">●</span> LinkedIn Connections</div>
-            <div class="ticker-item"><span class="dot">●</span> SoundCloud Plays</div>
-            <div class="ticker-item"><span class="dot">●</span> Discord Members</div>
-            <div class="ticker-item"><span class="dot">●</span> Instagram Followers</div>
-            <div class="ticker-item"><span class="dot">●</span> TikTok Likes</div>
-            <div class="ticker-item"><span class="dot">●</span> YouTube Views</div>
-            <div class="ticker-item"><span class="dot">●</span> Facebook Page Likes</div>
-            <div class="ticker-item"><span class="dot">●</span> Twitter Followers</div>
-            <div class="ticker-item"><span class="dot">●</span> Spotify Streams</div>
-            <div class="ticker-item"><span class="dot">●</span> Telegram Members</div>
-            <div class="ticker-item"><span class="dot">●</span> LinkedIn Connections</div>
-            <div class="ticker-item"><span class="dot">●</span> SoundCloud Plays</div>
-            <div class="ticker-item"><span class="dot">●</span> Discord Members</div>
-        </div>
+  <div class="hero-left">
+    <div class="hero-tag"><span></span>Social Media Growth Platform</div>
+    <h1>
+      Grow<br>
+      <span class="hollow">Your</span><br>
+      <span class="accent">World.</span>
+    </h1>
+    <p class="hero-sub">Real followers, real engagement, real results — across Instagram, TikTok, YouTube, and 13 more platforms. Built for creators who mean business.</p>
+    <div class="hero-ctas">
+      <a href="/register" class="btn btn-fill btn-hero">Start Growing →</a>
+      <a href="#features" class="btn btn-outline btn-hero">See How It Works</a>
     </div>
-
-    <div class="stats-section reveal">
-        <div class="stat-item">
-            <div class="stat-num">50K<span>+</span></div>
-            <div class="stat-label">Happy Customers</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">10M<span>+</span></div>
-            <div class="stat-label">Orders Delivered</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">99.9<span>%</span></div>
-            <div class="stat-label">Success Rate</div>
-        </div>
+    <div class="hero-proof">
+      <div class="avatar-stack">
+        <div class="avatar av1">TK</div>
+        <div class="avatar av2">SR</div>
+        <div class="avatar av3">AO</div>
+        <div class="avatar av4">LF</div>
+        <div class="avatar">+</div>
+      </div>
+      <div class="proof-text">
+        <strong>50,000+ creators</strong>
+        growing their audience right now
+      </div>
     </div>
+  </div>
 
-    <section id="features" class="features">
-        <div class="features-inner">
-            <div class="section-tag reveal">Why We're Different</div>
-            <div class="features-layout">
-                <div class="feat-card reveal">
-                    <div class="feat-num">01</div>
-                    <div class="feat-icon"><i class="fas fa-bolt"></i></div>
-                    <h3>Instant Delivery</h3>
-                    <p>Orders kick off within minutes. Our automated pipeline processes and delivers without you waiting around.</p>
-                </div>
-                <div class="feat-card reveal">
-                    <div class="feat-num">02</div>
-                    <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h3>Safe &amp; Compliant</h3>
-                    <p>We don't touch your credentials or use shady shortcuts. Every method aligns with platform guidelines.</p>
-                </div>
-                <div class="feat-card reveal">
-                    <div class="feat-num">03</div>
-                    <div class="feat-icon"><i class="fas fa-users"></i></div>
-                    <h3>Real Engagement</h3>
-                    <p>No bots. No ghost accounts. Authentic, high-quality engagement that actually moves the needle.</p>
-                </div>
-                <div class="feat-card reveal">
-                    <div class="feat-num">04</div>
-                    <div class="feat-icon"><i class="fas fa-headset"></i></div>
-                    <h3>Support, Always On</h3>
-                    <p>Got a question at 2am? Our team responds fast — day, night, weekends. No ticket queue runaround.</p>
-                </div>
-                <div class="feat-card reveal">
-                    <div class="feat-num">05</div>
-                    <div class="feat-icon"><i class="fas fa-tag"></i></div>
-                    <h3>Prices That Make Sense</h3>
-                    <p>Competitive rates with bulk discounts. Growing your presence shouldn't drain your budget.</p>
-                </div>
-                <div class="feat-card reveal">
-                    <div class="feat-num">06</div>
-                    <div class="feat-icon"><i class="fas fa-undo"></i></div>
-                    <h3>Refund Guarantee</h3>
-                    <p>Something goes wrong? We make it right. Straightforward refund policy, no hoops.</p>
-                </div>
-            </div>
+  <div class="hero-right">
+    <div class="dashboard-mock">
+      <div class="db-topbar">
+        <div class="db-dots">
+          <div class="db-dot" style="background:#FF5F57"></div>
+          <div class="db-dot" style="background:#FFBD2E"></div>
+          <div class="db-dot" style="background:#28C840"></div>
         </div>
-    </section>
-
-    <section id="platforms" class="platforms-section">
-        <div class="platforms-header reveal">
-            <h2>16 Platforms.<br>One Dashboard.</h2>
-            <p>Manage your growth across every major social platform from a single place.</p>
-        </div>
-        <div class="platforms-grid reveal">
-            <div class="platform-cell"><i class="fab fa-instagram"></i><span>Instagram</span></div>
-            <div class="platform-cell"><i class="fab fa-tiktok"></i><span>TikTok</span></div>
-            <div class="platform-cell"><i class="fab fa-youtube"></i><span>YouTube</span></div>
-            <div class="platform-cell"><i class="fab fa-facebook"></i><span>Facebook</span></div>
-            <div class="platform-cell"><i class="fab fa-twitter"></i><span>Twitter/X</span></div>
-            <div class="platform-cell"><i class="fab fa-spotify"></i><span>Spotify</span></div>
-            <div class="platform-cell"><i class="fab fa-telegram"></i><span>Telegram</span></div>
-            <div class="platform-cell"><i class="fab fa-soundcloud"></i><span>SoundCloud</span></div>
-            <div class="platform-cell"><i class="fab fa-linkedin"></i><span>LinkedIn</span></div>
-            <div class="platform-cell"><i class="fab fa-pinterest"></i><span>Pinterest</span></div>
-            <div class="platform-cell"><i class="fab fa-snapchat"></i><span>Snapchat</span></div>
-            <div class="platform-cell"><i class="fab fa-twitch"></i><span>Twitch</span></div>
-            <div class="platform-cell"><i class="fab fa-discord"></i><span>Discord</span></div>
-            <div class="platform-cell"><i class="fab fa-reddit"></i><span>Reddit</span></div>
-            <div class="platform-cell"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></div>
-            <div class="platform-cell"><i class="fas fa-users"></i><span>Clubhouse</span></div>
-        </div>
-    </section>
-
-<!-- RESELLER / API SECTION -->
-<section style="padding: 6rem 3rem; background: var(--navy); position: relative; overflow: hidden;">
-    
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(37,99,235,0.15) 0%,transparent 70%);pointer-events:none;"></div>
-    <div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;"></div>
-
-    <div style="max-width:1400px;margin:0 auto;position:relative;z-index:1;">
-
-        <div style="margin-bottom:4rem;">
-            <div class="section-tag reveal" style="color:#60A5FA;">
-                <span style="background:#60A5FA;"></span>
-                For Resellers & Developers
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:2rem;">
-                <h2 class="reveal" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);line-height:1;color:#fff;">
-                    Build On<br>
-                    <span style="-webkit-text-stroke:1px rgba(255,255,255,0.2);color:transparent;">Virextra</span>
-                </h2>
-                <p class="reveal" style="color:#94A3B8;font-size:0.95rem;max-width:380px;line-height:1.7;text-align:right;">
-                    White-label our platform or connect your own panel via API. 
-                    Thousands of services, one integration.
-                </p>
-            </div>
+        <span class="db-title">GROWWORLD DASHBOARD</span>
+        <div class="db-status"><div class="pulse-dot"></div>LIVE</div>
+      </div>
+      <div class="db-body">
+        <div class="db-stats-row">
+          <div class="db-stat">
+            <div class="db-stat-num g" id="dbFollowers">87.4K</div>
+            <div class="db-stat-label">Followers Added</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-num">2,341</div>
+            <div class="db-stat-label">Orders Today</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-num" style="font-size:1.1rem">99.9%</div>
+            <div class="db-stat-label">Success Rate</div>
+          </div>
         </div>
 
-        <!-- Cards grid -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr));gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;">
-            
-            <!-- Reseller Card -->
-            <div class="reveal" style="background:#0F172A;padding:clamp(1.5rem, 4vw, 3rem);position:relative;overflow:hidden;transition:background 0.3s;" 
-                 onmouseenter="this.style.background='#1E293B'" 
-                 onmouseleave="this.style.background='#0F172A'">
-                
-                <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,#3B82F6,transparent);"></div>
-                
-                <div style="width:52px;height:52px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
-                    <i class="fas fa-store" style="color:#60A5FA;font-size:1.3rem;"></i>
-                </div>
-                
-                <div style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:2px;color:#475569;text-transform:uppercase;margin-bottom:0.6rem;">01 — Reseller Panel</div>
-                <h3 style="font-size:clamp(1.1rem, 2.5vw, 1.4rem);font-weight:800;color:#fff;margin-bottom:1rem;">Your Own SMM Panel</h3>
-                <p style="color:#94A3B8;font-size:clamp(0.82rem, 1.5vw, 0.9rem);line-height:1.7;margin-bottom:2rem;">
-                    Sell our services under your own brand. Set your own prices, manage your own customers, 
-                    and keep 100% of your margin. No setup fees — just top up and go.
-                </p>
-                
-                <div style="display:flex;flex-direction:column;gap:0.7rem;margin-bottom:2.5rem;">
-                    <div style="display:flex;align-items:center;gap:0.8rem;">
-                        <div style="width:20px;height:20px;min-width:20px;background:rgba(5,150,105,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-check" style="color:#10B981;font-size:0.55rem;"></i>
-                        </div>
-                        <span style="color:#94A3B8;font-size:clamp(0.8rem, 1.5vw, 0.85rem);">Custom pricing on all services</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:0.8rem;">
-                        <div style="width:20px;height:20px;min-width:20px;background:rgba(5,150,105,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-check" style="color:#10B981;font-size:0.55rem;"></i>
-                        </div>
-                        <span style="color:#94A3B8;font-size:clamp(0.8rem, 1.5vw, 0.85rem);">Manage customers & transactions</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:0.8rem;">
-                        <div style="width:20px;height:20px;min-width:20px;background:rgba(5,150,105,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-check" style="color:#10B981;font-size:0.55rem;"></i>
-                        </div>
-                        <span style="color:#94A3B8;font-size:clamp(0.8rem, 1.5vw, 0.85rem);">Instant order fulfillment</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:0.8rem;">
-                        <div style="width:20px;height:20px;min-width:20px;background:rgba(5,150,105,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-check" style="color:#10B981;font-size:0.55rem;"></i>
-                        </div>
-                        <span style="color:#94A3B8;font-size:clamp(0.8rem, 1.5vw, 0.85rem);">500+ services across all platforms</span>
-                    </div>
-                </div>
-                
-                <a href="/register" class="btn btn-solid" style="display:inline-flex;align-items:center;gap:0.6rem;width:100%;justify-content:center;max-width:260px;">
-                    Start Reselling &nbsp;<i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <!-- API Card -->
-            <div class="reveal" style="background:#0F172A;padding:clamp(1.5rem, 4vw, 3rem);position:relative;overflow:hidden;transition:background 0.3s;"
-                 onmouseenter="this.style.background='#1E293B'"
-                 onmouseleave="this.style.background='#0F172A'">
-                
-                <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,#8B5CF6,transparent);"></div>
-                
-                <div style="width:52px;height:52px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
-                    <i class="fas fa-code" style="color:#A78BFA;font-size:1.3rem;"></i>
-                </div>
-                
-                <div style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:2px;color:#475569;text-transform:uppercase;margin-bottom:0.6rem;">02 — Developer API</div>
-                <h3 style="font-size:clamp(1.1rem, 2.5vw, 1.4rem);font-weight:800;color:#fff;margin-bottom:1rem;">Integrate via REST API</h3>
-                <p style="color:#94A3B8;font-size:clamp(0.82rem, 1.5vw, 0.9rem);line-height:1.7;margin-bottom:2rem;">
-                    Connect Virextra directly to your own app, bot, or panel. 
-                    Simple POST requests, instant responses. Get your API key and start building in minutes.
-                </p>
-
-                <div style="background:#020617;border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:1rem 1.2rem;margin-bottom:2rem;font-family:'DM Mono',monospace;font-size:clamp(0.65rem, 1.5vw, 0.72rem);line-height:1.8;overflow-x:auto;">
-                    <div style="color:#475569;margin-bottom:0.3rem;">// Get all services</div>
-                    <div><span style="color:#8B5CF6;">POST</span> <span style="color:#60A5FA;">{{ url('/api/v2') }}</span></div>
-                    <div style="margin-top:0.5rem;"><span style="color:#94A3B8;">action</span> <span style="color:#475569;">=</span> <span style="color:#10B981;">"services"</span></div>
-                    <div><span style="color:#94A3B8;">key</span> <span style="color:#475569;">=</span> <span style="color:#10B981;">"bst_xxxxxxxxxxxx"</span></div>
-                </div>
-
-                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                    <a href="{{ route('api.docs') }}" class="btn" 
-                       style="background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.3);display:inline-flex;align-items:center;gap:0.6rem;flex:1;min-width:120px;justify-content:center;">
-                        <i class="fas fa-book"></i> API Docs
-                    </a>
-                    <a href="/register" class="btn btn-solid" style="display:inline-flex;align-items:center;gap:0.6rem;flex:1;min-width:120px;justify-content:center;">
-                        Get API Key &nbsp;<i class="fas fa-key"></i>
-                    </a>
-                    <a href="{{ route('api.test') }}" class="btn" 
-                       style="background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.3);display:inline-flex;align-items:center;gap:0.6rem;flex:1;min-width:120px;justify-content:center;">
-                        <i class="fas fa-flask"></i> Test API
-                    </a>
-                </div>
-            </div>
-
+        <div class="db-chart">
+          <div class="db-chart-header">
+            <span class="db-chart-title">Growth This Week</span>
+            <span class="db-chart-badge">↑ 34.2%</span>
+          </div>
+          <div class="chart-bars" id="chartBars"></div>
         </div>
 
-        <!-- Bottom stat bar -->
-        <div class="reveal" style="background:#0F172A;border:1px solid rgba(255,255,255,0.06);border-top:none;border-radius:0 0 12px 12px;padding:1.2rem clamp(1rem, 3vw, 2rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-            <div style="display:flex;gap:clamp(1.5rem, 4vw, 3rem);flex-wrap:wrap;">
-                <div>
-                    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem, 3vw, 1.8rem);color:#fff;line-height:1;">500<span style="color:#3B82F6;">+</span></div>
-                    <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:#475569;text-transform:uppercase;margin-top:2px;">Services</div>
-                </div>
-                <div>
-                    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem, 3vw, 1.8rem);color:#fff;line-height:1;">99.9<span style="color:#3B82F6;">%</span></div>
-                    <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:#475569;text-transform:uppercase;margin-top:2px;">API Uptime</div>
-                </div>
-                <div>
-                    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem, 3vw, 1.8rem);color:#fff;line-height:1;">&lt;200<span style="color:#3B82F6;">ms</span></div>
-                    <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:#475569;text-transform:uppercase;margin-top:2px;">Avg Response</div>
-                </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:0.6rem;">
-                <div style="width:7px;height:7px;background:#10B981;border-radius:50%;box-shadow:0 0 8px rgba(16,185,129,0.6);animation:blink 1.5s ease-in-out infinite;"></div>
-                <span style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:1.5px;color:#475569;text-transform:uppercase;">API Operational</span>
-            </div>
+        <div class="db-orders" id="ordersContainer">
         </div>
-
+      </div>
     </div>
+  </div>
 </section>
 
-    <section class="partner-section">
-        <div class="partner-inner">
-            <div class="partner-left reveal">
-                <div class="section-tag">Partner Services</div>
-                <h2>Buy &amp; Sell<br>Verified Accounts</h2>
-                <p>Need an established account to jumpstart your presence? Or ready to sell your aged profiles? accpond is our trusted marketplace partner for safe, verified account transactions.</p>
-                <div class="partner-badges">
-                    <span class="badge">Verified Accounts</span>
-                    <span class="badge">Secure Transactions</span>
-                    <span class="badge">Instant Delivery</span>
-                    <span class="badge">24/7 Support</span>
-                </div>
-                <a href="https://www.accpond.com.ng" target="_blank" class="btn btn-solid btn-large">
-                    Visit accpond &nbsp;<i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-            <div class="partner-right reveal">
-                <div class="partner-card">
-                    <div class="partner-logo">Acco<span>pond</span></div>
-                    <p>Nigeria's trusted marketplace for buying and selling social media accounts. Thousands of verified buyers and sellers, every transaction protected.</p>
-                    <a href="https://www.accpond.com.ng" target="_blank" class="btn btn-solid" style="display:block; text-align:center;">
-                        Go to accpond.com.ng
-                    </a>
-                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border-2);display:flex;gap:0.5rem;align-items:center;">
-                        <i class="fas fa-shield-alt" style="color:var(--accent);font-size:0.8rem;"></i>
-                        <span style="font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;">TRUSTED BY THOUSANDS WORLDWIDE</span>
-                    </div>
-                </div>
-            </div>
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="ticker-inner">
+    <span class="t-item"><b>IG</b> Followers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TT</b> Likes <span class="t-sep">●</span></span>
+    <span class="t-item"><b>YT</b> Subscribers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>FB</b> Page Likes <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TW</b> Followers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>SP</b> Streams <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TG</b> Members <span class="t-sep">●</span></span>
+    <span class="t-item"><b>LI</b> Connections <span class="t-sep">●</span></span>
+    <span class="t-item"><b>SC</b> Plays <span class="t-sep">●</span></span>
+    <span class="t-item"><b>DC</b> Members <span class="t-sep">●</span></span>
+    <span class="t-item"><b>IG</b> Followers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TT</b> Likes <span class="t-sep">●</span></span>
+    <span class="t-item"><b>YT</b> Subscribers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>FB</b> Page Likes <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TW</b> Followers <span class="t-sep">●</span></span>
+    <span class="t-item"><b>SP</b> Streams <span class="t-sep">●</span></span>
+    <span class="t-item"><b>TG</b> Members <span class="t-sep">●</span></span>
+    <span class="t-item"><b>LI</b> Connections <span class="t-sep">●</span></span>
+    <span class="t-item"><b>SC</b> Plays <span class="t-sep">●</span></span>
+    <span class="t-item"><b>DC</b> Members <span class="t-sep">●</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-col reveal">
+    <div class="stat-big">50K<em>+</em></div>
+    <div class="stat-desc">Happy Customers</div>
+  </div>
+  <div class="stat-col reveal">
+    <div class="stat-big">10M<em>+</em></div>
+    <div class="stat-desc">Orders Delivered</div>
+  </div>
+  <div class="stat-col reveal">
+    <div class="stat-big">99.9<em>%</em></div>
+    <div class="stat-desc">Success Rate</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="features-section">
+  <div class="section-label">Why GrowWorld</div>
+  <h2 class="features-title reveal">Everything you need to grow — nothing you don't.</h2>
+  <div class="feat-grid">
+    <div class="feat-card reveal">
+      <div class="feat-n">01</div>
+      <div class="feat-icon-wrap">⚡</div>
+      <h3>Instant Delivery</h3>
+      <p>Orders start within minutes. Our automated pipeline processes and fulfills without delay.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-n">02</div>
+      <div class="feat-icon-wrap">🛡</div>
+      <h3>Safe & Compliant</h3>
+      <p>No credential access, no suspicious shortcuts. Every method stays within platform guidelines.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-n">03</div>
+      <div class="feat-icon-wrap">👥</div>
+      <h3>Real Engagement</h3>
+      <p>No bots, no ghost accounts. Authentic engagement that actually moves the algorithm.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-n">04</div>
+      <div class="feat-icon-wrap">🎧</div>
+      <h3>Always-On Support</h3>
+      <p>Got a question at 2am? We respond fast — day, night, weekends. No long queues.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-n">05</div>
+      <div class="feat-icon-wrap">💰</div>
+      <h3>Honest Pricing</h3>
+      <p>Competitive rates with bulk discounts built in. Your growth shouldn't cost a fortune.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-n">06</div>
+      <div class="feat-icon-wrap">↩</div>
+      <h3>Refund Guarantee</h3>
+      <p>Something off? We fix it. A straightforward refund policy — no hoops to jump through.</p>
+      <div class="feat-accent-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms" class="platforms-section">
+  <div class="platforms-inner">
+    <div class="section-label reveal">Coverage</div>
+    <div class="platforms-header">
+      <h2 class="reveal">16 Platforms.<br>One Dashboard.</h2>
+      <p class="reveal">Manage your growth across every major social platform from a single, unified workspace. No tab-switching, no juggling.</p>
+    </div>
+    <div class="plat-marquee reveal">
+      <div class="plat-track" id="platTrack">
+        <div class="plat-pill"><span>📷</span><span>Instagram</span></div>
+        <div class="plat-pill"><span>🎵</span><span>TikTok</span></div>
+        <div class="plat-pill"><span>▶️</span><span>YouTube</span></div>
+        <div class="plat-pill"><span>👍</span><span>Facebook</span></div>
+        <div class="plat-pill"><span>🐦</span><span>Twitter / X</span></div>
+        <div class="plat-pill"><span>🎧</span><span>Spotify</span></div>
+        <div class="plat-pill"><span>✈️</span><span>Telegram</span></div>
+        <div class="plat-pill"><span>☁️</span><span>SoundCloud</span></div>
+        <div class="plat-pill"><span>💼</span><span>LinkedIn</span></div>
+        <div class="plat-pill"><span>📌</span><span>Pinterest</span></div>
+        <div class="plat-pill"><span>👻</span><span>Snapchat</span></div>
+        <div class="plat-pill"><span>🎮</span><span>Twitch</span></div>
+        <div class="plat-pill"><span>💬</span><span>Discord</span></div>
+        <div class="plat-pill"><span>🤝</span><span>Reddit</span></div>
+        <div class="plat-pill"><span>📱</span><span>WhatsApp</span></div>
+        <div class="plat-pill"><span>🎙</span><span>Clubhouse</span></div>
+        <div class="plat-pill"><span>📷</span><span>Instagram</span></div>
+        <div class="plat-pill"><span>🎵</span><span>TikTok</span></div>
+        <div class="plat-pill"><span>▶️</span><span>YouTube</span></div>
+        <div class="plat-pill"><span>👍</span><span>Facebook</span></div>
+        <div class="plat-pill"><span>🐦</span><span>Twitter / X</span></div>
+        <div class="plat-pill"><span>🎧</span><span>Spotify</span></div>
+        <div class="plat-pill"><span>✈️</span><span>Telegram</span></div>
+        <div class="plat-pill"><span>☁️</span><span>SoundCloud</span></div>
+        <div class="plat-pill"><span>💼</span><span>LinkedIn</span></div>
+        <div class="plat-pill"><span>📌</span><span>Pinterest</span></div>
+        <div class="plat-pill"><span>👻</span><span>Snapchat</span></div>
+        <div class="plat-pill"><span>🎮</span><span>Twitch</span></div>
+        <div class="plat-pill"><span>💬</span><span>Discord</span></div>
+        <div class="plat-pill"><span>🤝</span><span>Reddit</span></div>
+        <div class="plat-pill"><span>📱</span><span>WhatsApp</span></div>
+        <div class="plat-pill"><span>🎙</span><span>Clubhouse</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEV / API -->
+<section id="dev" class="dev-section">
+  <div class="dev-bg"></div>
+  <div class="dev-inner">
+    <div class="section-label reveal">For Resellers & Developers</div>
+    <h2 class="features-title reveal">Build on<br><span style="color:var(--lime)">GrowWorld.</span></h2>
+    <div class="dev-grid">
+      <!-- Reseller -->
+      <div class="dev-card reveal">
+        <div class="dev-card-eyebrow">01 — Reseller Panel</div>
+        <h3>Your Own SMM Panel</h3>
+        <p>Sell our services under your own brand. Set your prices, manage your customers, keep 100% of your margin. No setup fees.</p>
+        <ul class="check-list">
+          <li>Custom pricing on all services</li>
+          <li>Manage customers & transactions</li>
+          <li>Instant order fulfillment</li>
+          <li>500+ services across all platforms</li>
+        </ul>
+        <a href="/register" class="btn btn-fill">Start Reselling →</a>
+      </div>
+      <!-- API -->
+      <div class="dev-card reveal">
+        <div class="dev-card-eyebrow">02 — Developer API</div>
+        <h3>Integrate via REST API</h3>
+        <p>Connect GrowWorld directly to your app, bot, or panel. Simple POST requests, instant responses. Up in minutes.</p>
+        <div class="code-block">
+<span class="c-comment">// Get all services</span>
+<span class="c-method">POST</span> <span class="c-url">/api/v2</span>
+
+<span class="c-key">action</span> = <span class="c-val">"services"</span>
+<span class="c-key">key</span>    = <span class="c-val">"gw_xxxxxxxxxxxx"</span></div>
+        <div class="dev-btns">
+          <a href="/api/docs" class="btn btn-dim">📖 API Docs</a>
+          <a href="/register" class="btn btn-fill">Get API Key →</a>
+          <a href="/api/test" class="btn btn-dim">🧪 Test API</a>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <section class="cta-section">
-        <h2 class="reveal">
-            Go<br>
-            <span class="outline">Viral</span><br>
-            Today
-        </h2>
-        <p class="reveal">Join 50,000+ creators and brands growing their presence with Virextra.</p>
-        <a href="/register" class="btn btn-solid btn-large reveal">Create Free Account</a>
-    </section>
-
-    <footer id="contact">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="logo-text">Vir<span>extra</span></span>
-                <p>Your trusted partner for social media growth worldwide. Safe, fast, and built for results.</p>
-                <div class="footer-socials">
-                    <a href="https://whatsapp.com/channel/0029Vb7I1e3JuyAL31rIia0r" target="_blank" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.tiktok.com/@Virextra3928" target="_blank" class="soc-btn"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Navigate</h4>
-                <ul>
-                    <li><a href="/login">Login</a></li>
-                    <li><a href="/register">Sign Up</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#platforms">Platforms</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="/faq">FAQ</a></li>
-                    <li><a href="/terms-of-use">Terms of Use</a></li>
-                    <li><a href="/refund-policy">Refund Policy</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <div class="contact-item"><i class="fas fa-envelope"></i> info@Virextrar.xyz</div>
-            </div>
+    <!-- API stats bar -->
+    <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 4px 4px;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div style="display:flex;gap:3rem;flex-wrap:wrap">
+        <div>
+          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">500<span style="color:var(--lime)">+</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Services</div>
         </div>
-        <div class="footer-bottom">
-            <p>© 2025 Virextra. All rights reserved.</p>
-            <p>Virextra is operated by Phastverse Enterprise.</p>
+        <div>
+          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">99.9<span style="color:var(--lime)">%</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Uptime</div>
         </div>
-    </footer>
+        <div>
+          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">&lt;200<span style="color:var(--lime)">ms</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Avg Response</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <div style="width:7px;height:7px;background:#22C55E;border-radius:50%;box-shadow:0 0 8px rgba(34,197,94,.5);animation:pulsate 1.5s ease-in-out infinite"></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase">API Operational</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script>
-    const socialCards = [
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Tolani Adewale', handle: '@tolani.adewale · Instagram', metric: 'Followers', count: '87.4K', countColor: 'green', gained: '+22.1K', from: '🇳🇬 Nigeria' },
-        { platform: 'tiktok', icon: 'fab fa-tiktok', bg: 'tt-bg', name: 'Marcus Chen', handle: '@marcusvibes · TikTok', metric: 'Likes', count: '2.3M', countColor: 'green', gained: '+480K', from: '🇺🇸 USA' },
-        { platform: 'youtube', icon: 'fab fa-youtube', bg: 'yt-bg', name: 'Amira Hassan', handle: 'AmiraTV · YouTube', metric: 'Subscribers', count: '341K', countColor: 'green', gained: '+18.5K', from: '🇦🇪 UAE' },
-        { platform: 'twitter', icon: 'fab fa-twitter', bg: 'tw-bg', name: 'Jake Morrison', handle: '@jakemorr · Twitter/X', metric: 'Followers', count: '112K', countColor: 'green', gained: '+9.2K', from: '🇬🇧 UK' },
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Chidinma Obi', handle: '@chidinma.obi · Instagram', metric: 'Likes', count: '5.8M', countColor: 'gold', gained: '+1.2M', from: '🇳🇬 Nigeria' },
-        { platform: 'tiktok', icon: 'fab fa-tiktok', bg: 'tt-bg', name: 'Sofia Reyes', handle: '@sofiareyes · TikTok', metric: 'Followers', count: '1.4M', countColor: 'green', gained: '+55K', from: '🇲🇽 Mexico' },
-        { platform: 'facebook', icon: 'fab fa-facebook', bg: 'fb-bg', name: 'David Okonkwo', handle: 'David Okonkwo · Facebook', metric: 'Page Likes', count: '93K', countColor: 'green', gained: '+14K', from: '🇬🇭 Ghana' },
-        { platform: 'spotify', icon: 'fab fa-spotify', bg: 'sp-bg', name: 'Luca Ferri', handle: '@lucaferri · Spotify', metric: 'Monthly Streams', count: '820K', countColor: 'green', gained: '+175K', from: '🇮🇹 Italy' },
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Priya Kapoor', handle: '@priya.k · Instagram', metric: 'Followers', count: '210K', countColor: 'green', gained: '+31K', from: '🇮🇳 India' },
-        { platform: 'youtube', icon: 'fab fa-youtube', bg: 'yt-bg', name: 'Kwame Asante', handle: 'KwameBuilds · YouTube', metric: 'Views', count: '7.2M', countColor: 'gold', gained: '+980K', from: '🇬🇭 Ghana' },
-        { platform: 'telegram', icon: 'fab fa-telegram', bg: 'tg-bg', name: 'Fatima Al-Rashid', handle: 'FatimaChannel · Telegram', metric: 'Members', count: '28.4K', countColor: 'green', gained: '+6.2K', from: '🇸🇦 Saudi Arabia' },
-        { platform: 'twitter', icon: 'fab fa-twitter', bg: 'tw-bg', name: 'Ryan Brooks', handle: '@ryanbrooks · Twitter/X', metric: 'Impressions', count: '4.1M', countColor: 'gold', gained: '+850K', from: '🇺🇸 USA' },
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Yemi Daniels', handle: '@yemidaniels · Instagram', metric: 'Followers', count: '58K', countColor: 'green', gained: '+20.3K', from: '🇳🇬 Nigeria' },
-        { platform: 'tiktok', icon: 'fab fa-tiktok', bg: 'tt-bg', name: 'Ling Wei', handle: '@lingwei.daily · TikTok', metric: 'Likes', count: '12.7M', countColor: 'gold', gained: '+3.4M', from: '🇨🇳 China' },
-        { platform: 'whatsapp', icon: 'fab fa-whatsapp', bg: 'wa-bg', name: "Emeka's Business Group", handle: 'WhatsApp Group', metric: 'Members', count: '3.8K', countColor: 'green', gained: '+3K 🇺🇸 USA', from: '🌍 Worldwide' },
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Isabella Moreno', handle: '@bellamoreno · Instagram', metric: 'Comments', count: '92.3K', countColor: 'gold', gained: '+18K', from: '🇧🇷 Brazil' },
-        { platform: 'whatsapp', icon: 'fab fa-whatsapp', bg: 'wa-bg', name: 'Tunde Marketing Hub', handle: 'WhatsApp Group', metric: 'Real Members', count: '5.1K', countColor: 'green', gained: '+2K 🇬🇧 UK', from: '🌍 Multi-Country' },
-        { platform: 'youtube', icon: 'fab fa-youtube', bg: 'yt-bg', name: 'Emma Johansson', handle: 'EmmaCreates · YouTube', metric: 'Subscribers', count: '445K', countColor: 'green', gained: '+28K', from: '🇸🇪 Sweden' },
-        { platform: 'linkedin', icon: 'fab fa-linkedin', bg: 'li-bg', name: 'Ahmed Yusuf', handle: 'Ahmed Yusuf · LinkedIn', metric: 'Connections', count: '14.2K', countColor: 'green', gained: '+1.8K', from: '🇰🇪 Kenya' },
-        { platform: 'instagram', icon: 'fab fa-instagram', bg: 'ig-bg', name: 'Carlos Mendez', handle: '@carlosmendez · Instagram', metric: 'Shares', count: '221K', countColor: 'gold', gained: '+44K', from: '🇦🇷 Argentina' },
-    ];
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <h2 class="reveal">
+    Go<br>
+    <span class="hollow">Viral</span><br>
+    Now.
+  </h2>
+  <p class="reveal">Join 50,000+ creators and brands growing their presence with GrowWorld.</p>
+  <a href="/register" class="btn btn-fill btn-hero reveal">Create Free Account →</a>
+  <div class="cta-note reveal">No credit card required · Instant access</div>
+</section>
 
-    function shuffle(arr) {
-        const a = [...arr];
-        for (let i = a.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-    }
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-brand-name">Grow<em>World</em></a>
+      <p>Your trusted partner for social media growth worldwide. Safe, fast, and built for real results.</p>
+      <div class="socials">
+        <a href="https://whatsapp.com/channel/0029Vb7I1e3JuyAL31rIia0r" target="_blank" class="soc-link">W</a>
+        <a href="https://www.tiktok.com/@Virextra3928" target="_blank" class="soc-link">T</a>
+        <a href="#" class="soc-link">𝕏</a>
+        <a href="#" class="soc-link">IG</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="/login">Log In</a></li>
+        <li><a href="/register">Sign Up</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/terms-of-use">Terms of Use</a></li>
+        <li><a href="/refund-policy">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:info@growworld.xyz">info@growworld.xyz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 GrowWorld. All rights reserved.</p>
+    <p>Operated by Phastverse Enterprise.</p>
+  </div>
+</footer>
 
-    function buildCard(card) {
-        return `
-        <div class="soc-card">
-            <div class="soc-card-icon ${card.bg}"><i class="${card.icon}" style="color:#fff"></i></div>
-            <div class="soc-card-info">
-                <div class="soc-card-name">${card.name}</div>
-                <div class="soc-card-handle">${card.handle}</div>
-            </div>
-            <div class="soc-card-right">
-                <div class="soc-card-count ${card.countColor}">${card.count}</div>
-                <div class="soc-card-metric">${card.metric}</div>
-                <div class="soc-card-country">${card.gained} added</div>
-            </div>
-        </div>`;
-    }
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx-4+'px';cur.style.top=my-4+'px';
+});
+(function animate(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';
+  requestAnimationFrame(animate);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
 
-    const track = document.getElementById('cardsTrack');
-    const shuffled = shuffle(socialCards);
-    const doubled = [...shuffled, ...shuffled];
-    track.innerHTML = doubled.map(buildCard).join('');
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
 
-    // ACTIVITY FEED
-    const activityEvents = [
-        { icon: 'fab fa-instagram', bg: '#E1306C', text: '<strong>Tolani A.</strong> just got <span class="hl">+1,000 followers</span> from 🇳🇬 Nigeria' },
-        { icon: 'fab fa-whatsapp', bg: '#25D366', text: '<strong>Emeka B.</strong> received <span class="hl">+500 real members</span> from 🇺🇸 USA' },
-        { icon: 'fab fa-tiktok', bg: '#111', text: '<strong>Sofia R.</strong> gained <span class="hl">+5K likes</span> on a video from 🇲🇽 Mexico' },
-        { icon: 'fab fa-youtube', bg: '#FF0000', text: '<strong>KwameBuilds</strong> hit <span class="hl">+2K subscribers</span> from 🇬🇧 UK' },
-        { icon: 'fab fa-twitter', bg: '#1DA1F2', text: '<strong>Ryan B.</strong> got <span class="hl">+800 followers</span> from 🇺🇸 United States' },
-        { icon: 'fab fa-instagram', bg: '#E1306C', text: '<strong>Chidinma O.</strong> received <span class="hl">+3K post likes</span> instantly' },
-        { icon: 'fab fa-telegram', bg: '#0088cc', text: '<strong>Fatima A.</strong> added <span class="hl">+300 channel members</span> from 🇦🇪 UAE' },
-        { icon: 'fab fa-spotify', bg: '#1DB954', text: '<strong>Luca F.</strong> got <span class="hl">+10K streams</span> from 🇮🇹 Italy' },
-        { icon: 'fab fa-whatsapp', bg: '#25D366', text: '<strong>Tunde M.</strong> added <span class="hl">+2K members</span> from 🇬🇧 UK' },
-        { icon: 'fab fa-instagram', bg: '#E1306C', text: '<strong>Priya K.</strong> gained <span class="hl">+1.5K followers</span> from 🇮🇳 India' },
-        { icon: 'fab fa-tiktok', bg: '#111', text: '<strong>Marcus C.</strong> got <span class="hl">+20K video views</span> from 🇺🇸 USA' },
-        { icon: 'fab fa-facebook', bg: '#1877F2', text: '<strong>David O.</strong> received <span class="hl">+700 page likes</span> from 🇬🇭 Ghana' },
-        { icon: 'fab fa-instagram', bg: '#E1306C', text: '<strong>Yemi D.</strong> gained <span class="hl">+4K reel views</span> within minutes' },
-        { icon: 'fab fa-youtube', bg: '#FF0000', text: '<strong>Emma J.</strong> received <span class="hl">+500 subscribers</span> from 🇸🇪 Sweden' },
-        { icon: 'fab fa-whatsapp', bg: '#25D366', text: '<strong>Aisha Group</strong> added <span class="hl">+1K real members</span> from 🇿🇦 South Africa' },
-        { icon: 'fab fa-twitter', bg: '#1DA1F2', text: '<strong>Jake M.</strong> got <span class="hl">+300 retweets</span> from 🇬🇧 UK' },
-    ];
+// REVEAL
+const io=new IntersectionObserver(entries=>entries.forEach((e,i)=>{
+  if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*80);io.unobserve(e.target)}
+}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-    let activityIndex = 0;
-    const activityTrack = document.getElementById('activityTrack');
-    function timeAgo() {
-        const opts = ['just now', '1m ago', '2m ago', '3m ago', '5m ago'];
-        return opts[Math.floor(Math.random() * opts.length)];
-    }
-    function addActivity() {
-        const event = activityEvents[activityIndex % activityEvents.length];
-        activityIndex++;
-        const item = document.createElement('div');
-        item.className = 'activity-item';
-        item.innerHTML = `
-            <div class="activity-icon" style="background:${event.bg}18;border:1px solid ${event.bg}30">
-                <i class="${event.icon}" style="color:${event.bg}"></i>
-            </div>
-            <div class="activity-text">${event.text}</div>
-            <div class="activity-time">${timeAgo()}</div>
-        `;
-        activityTrack.insertBefore(item, activityTrack.firstChild);
-        while (activityTrack.children.length > 4) {
-            activityTrack.removeChild(activityTrack.lastChild);
-        }
-    }
-    addActivity(); addActivity(); addActivity();
-    setInterval(addActivity, 2600);
+// CHART BARS
+const heights=[30,45,38,52,40,62,55,70,58,85,68,90,75,95,80];
+const chartBars=document.getElementById('chartBars');
+heights.forEach((h,i)=>{
+  const b=document.createElement('div');
+  b.className='bar'+(i>=12?' active':'');
+  b.style.height=h+'%';
+  chartBars.appendChild(b);
+});
 
-    // ORDER COUNTER
-    const counterEl = document.getElementById('order-counter');
-    let count = 2100 + Math.floor(Math.random() * 400);
-    counterEl.textContent = count.toLocaleString();
-    setInterval(() => {
-        if (Math.random() > 0.35) {
-            count += Math.floor(Math.random() * 4) + 1;
-            counterEl.textContent = count.toLocaleString();
-        }
-    }, 2800);
+// LIVE ORDERS
+const orders=[
+  {icon:'📷',bg:'#E1306C',name:'Tolani A. — Instagram',detail:'+1,000 followers',status:'st-done',label:'DONE'},
+  {icon:'🎵',bg:'#111',name:'Marcus C. — TikTok',detail:'+5K likes',status:'st-live',label:'LIVE'},
+  {icon:'▶️',bg:'#FF0000',name:'Kwame B. — YouTube',detail:'+500 subscribers',status:'st-done',label:'DONE'},
+  {icon:'🐦',bg:'#1DA1F2',name:'Ryan M. — Twitter/X',detail:'+800 followers',status:'st-queue',label:'QUEUE'},
+  {icon:'📷',bg:'#E1306C',name:'Priya K. — Instagram',detail:'+2K post likes',status:'st-done',label:'DONE'},
+  {icon:'✈️',bg:'#0088cc',name:'Fatima R. — Telegram',detail:'+300 members',status:'st-live',label:'LIVE'},
+  {icon:'🎧',bg:'#1DB954',name:'Luca F. — Spotify',detail:'+10K streams',status:'st-done',label:'DONE'},
+  {icon:'👍',bg:'#1877F2',name:'David O. — Facebook',detail:'+700 page likes',status:'st-queue',label:'QUEUE'},
+];
+let orderIdx=0;
+const ordersContainer=document.getElementById('ordersContainer');
+function addOrder(){
+  const o=orders[orderIdx%orders.length];orderIdx++;
+  const el=document.createElement('div');
+  el.className='order-item';
+  el.innerHTML=`<div class="order-icon" style="background:${o.bg}22;border:1px solid ${o.bg}33">${o.icon}</div>
+<div class="order-info"><div class="order-name">${o.name}</div><div class="order-detail">${o.detail}</div></div>
+<div class="order-status ${o.status}">${o.label}</div>`;
+  ordersContainer.insertBefore(el,ordersContainer.firstChild);
+  while(ordersContainer.children.length>4)ordersContainer.removeChild(ordersContainer.lastChild);
+}
+addOrder();addOrder();addOrder();addOrder();
+setInterval(addOrder,2800);
 
-    // CURSOR
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        cursor.style.left = mx - 5 + 'px';
-        cursor.style.top  = my - 5 + 'px';
-    });
-    function animRing() {
-        rx += (mx - rx) * 0.12;
-        ry += (my - ry) * 0.12;
-        ring.style.left = rx - 18 + 'px';
-        ring.style.top  = ry - 18 + 'px';
-        requestAnimationFrame(animRing);
-    }
-    animRing();
-    document.querySelectorAll('a, button').forEach(el => {
-        el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.4)'; ring.style.opacity = '0.6'; });
-        el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)';  ring.style.transform = 'scale(1)';   ring.style.opacity = '0.35'; });
-    });
-
-    // NAV SCROLL
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
-
-    // REVEAL
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => entry.target.classList.add('visible'), i * 80);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
-
-    // SMOOTH SCROLL
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-        });
-    });
-    </script>
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
 </body>
 </html>
