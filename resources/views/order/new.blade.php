@@ -267,7 +267,7 @@
                                     </button>
                                     <div class="collapse mt-3" id="orderDescription">
                                         <div class="card card-body bg-light">
-                                            <p class="mb-2">Welcome to t.me/Virextrahq, let help you grow your social media account's.</p>
+                                            <p class="mb-2">Welcome to GrowWorld, let help you grow your social media account's.</p>
                                             <p class="mb-2">This section is packed with discounted services just for you. Same powerful results, but way easier on your wallet. 😉</p>
                                             <p class="mb-3">If you're unsure about our services, you can place an order with a very low price to test first before going bigger.</p>
                                             <p class="mb-3">🎵 TikTok • 📸 Instagram • 📱 Telegram • 🎮 Twitch • 📘 Facebook • 🎧 Spotify • 💬 WhatsApp • ▶️ YouTube • ✖️ Twitter • 👾 Discord • 👻 Snapchat • 💼 LinkedIn • 📌 Pinterest</p>
@@ -277,13 +277,13 @@
                                                 <li>🔗 Paste a valid link</li>
                                                 <li>🚀 Place the order - delivery starts soon and builds naturally</li>
                                             </ol>
-                                            <p class="mb-3">💬 Got questions before ordering? <a href="{{ route('support.index') }}" class="fw-bold">Chat our support</a> or reach us on WhatsApp at <a href="https://wa.me/2348152880128" class="fw-bold" target="_blank">+234 815 288 0128</a> - we reply fast</p>
+                                            <p class="mb-3">💬 Got questions before ordering? <a href="{{ route('support.index') }}" class="fw-bold">Chat our support</a> - we reply fast</p>
                                             <div class="alert alert-warning mb-0">
                                                 <p class="mb-1">⚠️ Always Keep the post/profile public while delivery runs</p>
                                                 <p class="mb-1">✂️ Don't edit or delete the content during delivery</p>
                                                 <p class="mb-0">➕ Avoid stacking multiple orders on the same link</p>
                                             </div>
-                                            <p class="mt-3 mb-0"><strong>At t.me/Virextrahq, we're all about helping you grow.</strong></p>
+                                            <p class="mt-3 mb-0"><strong>At GrowWorld, we're all about helping you grow.</strong></p>
                                         </div>
                                     </div>
                                 </div>

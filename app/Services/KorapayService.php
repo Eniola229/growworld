@@ -31,7 +31,7 @@ class KorapayService
                 ];
             }
 
-            $reference = 'BOOSTER-FW-' . strtoupper(Str::random(10));
+            $reference = 'GROWWORLD-FW-' . strtoupper(Str::random(10));
 
             $payload = [
                 'reference' => $reference,
@@ -43,7 +43,7 @@ class KorapayService
                     'email' => $user->email,
                 ],
                 'notification_url' => route('wallet.webhook'), // For webhook notifications
-                'merchant_bears_cost' => true, // we bear the cost
+                'merchant_bears_cost' => false, // we bear the cost
                 'metadata' => [
                     'user_id' => $user->id,
                     'purpose' => 'wallet_topup',
