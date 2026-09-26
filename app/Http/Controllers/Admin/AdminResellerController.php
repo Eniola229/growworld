@@ -5,18 +5,23 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Reseller;
 use App\Models\User;
+use App\Traits\LogsAdminActivity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class AdminResellerController extends Controller
 {
+    use LogsAdminActivity;
+
     public function index()
     {
         $resellers = Reseller::with('owner')
             ->withCount('orders')
             ->latest()
             ->paginate(20);
+
+        $this->logActivity('viewed', auth('admin')->user()->name . ' viewed resellers list', 'Reseller', null);
 
         return view('admin.resellers.index', compact('resellers'));
     }
@@ -33,6 +38,8 @@ class AdminResellerController extends Controller
         $ownerBalance     = $reseller->owner->balance;
         $detectedServerIp = $this->getServerIp();
 
+        $this->logViewed('Reseller', $reseller->id, auth('admin')->user()->name . ' viewed reseller [' . $reseller->subdomain . ']');
+
         return view('admin.resellers.show', compact(
             'reseller', 'totalRevenue', 'totalProfit',
             'totalOrders', 'totalCustomers', 'recentOrders',
@@ -42,7 +49,8 @@ class AdminResellerController extends Controller
 
     public function approve(Reseller $reseller)
     {
-        $serverIp = $this->getServerIp();
+        $serverIp  = $this->getServerIp();
+        $oldStatus = $reseller->status;
 
         $reseller->update([
             'status'           => 'active',
@@ -51,7 +59,6 @@ class AdminResellerController extends Controller
             'rejection_reason' => null,
         ]);
 
-        // If reseller already has a custom domain saved, add it to cPanel now
         if ($reseller->custom_domain) {
             $result = $this->addDomainToCpanel($reseller->custom_domain);
             if (!$result['success']) {
@@ -59,8 +66,10 @@ class AdminResellerController extends Controller
             }
         }
 
-        // Notify reseller owner
-        // $reseller->owner->notify(new PanelApprovedNotification($reseller));
+        $this->logUpdated('Reseller', $reseller->id,
+            auth('admin')->user()->name . ' approved reseller [' . $reseller->subdomain . ']',
+            ['status' => ['old' => $oldStatus, 'new' => 'active'], 'server_ip' => $serverIp]
+        );
 
         return redirect()->route('admin.resellers.show', $reseller)->with('alert', [
             'type'    => 'success',
@@ -74,13 +83,21 @@ class AdminResellerController extends Controller
             'rejection_reason' => 'required|string|max:500',
         ]);
 
+        $oldStatus = $reseller->status;
+
         $reseller->update([
             'status'           => 'rejected',
             'rejection_reason' => $request->rejection_reason,
             'approved_at'      => null,
         ]);
 
-        // $reseller->owner->notify(new PanelRejectedNotification($reseller, $request->rejection_reason));
+        $this->logUpdated('Reseller', $reseller->id,
+            auth('admin')->user()->name . ' rejected reseller [' . $reseller->subdomain . ']',
+            [
+                'status'           => ['old' => $oldStatus, 'new' => 'rejected'],
+                'rejection_reason' => $request->rejection_reason,
+            ]
+        );
 
         return redirect()->route('admin.resellers.show', $reseller)->with('alert', [
             'type'    => 'warning',
@@ -92,24 +109,28 @@ class AdminResellerController extends Controller
     {
         $request->validate(['status' => 'required|in:active,suspended,pending']);
 
-        // If activating and no server IP yet, assign one
+        $oldStatus = $reseller->status;
+
         if ($request->status === 'active' && !$reseller->server_ip) {
-            $reseller->server_ip  = $this->getServerIp();
+            $reseller->server_ip   = $this->getServerIp();
             $reseller->approved_at = now();
 
-            // Also add custom domain to cPanel if it exists
             if ($reseller->custom_domain) {
                 $this->addDomainToCpanel($reseller->custom_domain);
             }
         }
 
-        // If suspending and they have a custom domain, remove from cPanel
         if ($request->status === 'suspended' && $reseller->custom_domain) {
             $this->removeDomainFromCpanel($reseller->custom_domain);
         }
 
         $reseller->status = $request->status;
         $reseller->save();
+
+        $this->logUpdated('Reseller', $reseller->id,
+            auth('admin')->user()->name . ' updated reseller [' . $reseller->subdomain . '] status',
+            ['status' => ['old' => $oldStatus, 'new' => $request->status]]
+        );
 
         return back()->with('alert', [
             'type'    => 'success',
@@ -124,6 +145,11 @@ class AdminResellerController extends Controller
             ->latest()
             ->paginate(30);
 
+        $this->logActivity('viewed',
+            auth('admin')->user()->name . ' viewed customers for reseller [' . $reseller->subdomain . ']',
+            'Reseller', $reseller->id
+        );
+
         return view('admin.resellers.customers', compact('reseller', 'customers'));
     }
 
@@ -137,6 +163,11 @@ class AdminResellerController extends Controller
         $totalCharge = $reseller->orders()->sum('charge');
         $totalProfit = $reseller->orders()->sum('profit');
 
+        $this->logActivity('viewed',
+            auth('admin')->user()->name . ' viewed orders for reseller [' . $reseller->subdomain . ']',
+            'Reseller', $reseller->id
+        );
+
         return view('admin.resellers.orders', compact('reseller', 'orders', 'totalCharge', 'totalProfit'));
     }
 
@@ -147,6 +178,11 @@ class AdminResellerController extends Controller
         $transactions = \App\Models\Wallet::where('user_id', $owner->id)
             ->latest()
             ->paginate(30);
+
+        $this->logActivity('viewed',
+            auth('admin')->user()->name . ' viewed wallet for reseller [' . $reseller->subdomain . '] — owner: ' . $owner->name,
+            'Reseller', $reseller->id
+        );
 
         return view('admin.resellers.wallet', compact('reseller', 'owner', 'transactions'));
     }

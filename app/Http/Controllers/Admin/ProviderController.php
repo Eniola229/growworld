@@ -1,14 +1,16 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Provider;
 use App\Services\ProviderService;
+use App\Traits\LogsAdminActivity;
 use Illuminate\Http\Request;
 
 class ProviderController extends Controller
 {
+    use LogsAdminActivity;
+
     protected ProviderService $providerService;
 
     public function __construct(ProviderService $providerService)
@@ -16,35 +18,28 @@ class ProviderController extends Controller
         $this->providerService = $providerService;
     }
 
-    // ─── List all providers ───────────────────────────────────────────────────
-
     public function index()
     {
         $providers = Provider::orderBy('priority')->orderBy('name')->get();
 
-        // Refresh stale balances in the background (only if older than 10 min)
         foreach ($providers as $provider) {
             if ($provider->is_active && $provider->isBalanceStale()) {
                 try {
                     $this->providerService->refreshBalance($provider);
-                    $provider->refresh(); // pick up new cached_balance
-                } catch (\Exception $e) {
-                    // Non-fatal – just show stale value
-                }
+                    $provider->refresh();
+                } catch (\Exception $e) {}
             }
         }
 
+        $this->logActivity('viewed', auth('admin')->user()->name . ' viewed providers list', 'Provider', null);
+
         return view('admin.providers.index', compact('providers'));
     }
-
-    // ─── Create form ──────────────────────────────────────────────────────────
 
     public function create()
     {
         return view('admin.providers.create');
     }
-
-    // ─── Store new provider ───────────────────────────────────────────────────
 
     public function store(Request $request)
     {
@@ -66,25 +61,23 @@ class ProviderController extends Controller
             'notes'     => $request->notes,
         ]);
 
-        // Try to fetch initial balance
         try {
             $this->providerService->refreshBalance($provider);
-        } catch (\Exception $e) {
-            // Provider might be valid but unreachable now – that's okay
-        }
+        } catch (\Exception $e) {}
+
+        $this->logActivity('created',
+            auth('admin')->user()->name . ' added provider [' . $provider->name . ']',
+            'Provider', $provider->id
+        );
 
         return redirect()->route('admin.providers.index')
             ->with('success', "Provider [{$provider->name}] added successfully.");
     }
 
-    // ─── Edit form ────────────────────────────────────────────────────────────
-
     public function edit(Provider $provider)
     {
         return view('admin.providers.edit', compact('provider'));
     }
-
-    // ─── Update provider ──────────────────────────────────────────────────────
 
     public function update(Request $request, Provider $provider)
     {
@@ -97,6 +90,8 @@ class ProviderController extends Controller
             'notes'     => 'nullable|string|max:500',
         ]);
 
+        $old = $provider->only(['name', 'api_url', 'priority', 'is_active', 'notes']);
+
         $provider->update([
             'name'      => $request->name,
             'api_url'   => $request->api_url,
@@ -106,34 +101,48 @@ class ProviderController extends Controller
             'notes'     => $request->notes,
         ]);
 
+        $this->logUpdated('Provider', $provider->id,
+            auth('admin')->user()->name . ' updated provider [' . $provider->name . ']',
+            [
+                'name'      => ['old' => $old['name'],      'new' => $provider->name],
+                'api_url'   => ['old' => $old['api_url'],   'new' => $provider->api_url],
+                'priority'  => ['old' => $old['priority'],  'new' => $provider->priority],
+                'is_active' => ['old' => $old['is_active'], 'new' => $provider->is_active],
+            ]
+        );
+
         return redirect()->route('admin.providers.index')
             ->with('success', "Provider [{$provider->name}] updated.");
     }
 
-    // ─── Delete provider ──────────────────────────────────────────────────────
-
     public function destroy(Provider $provider)
     {
         $name = $provider->name;
+
+        $this->logDeleted('Provider', $provider->id,
+            auth('admin')->user()->name . ' deleted provider [' . $name . ']'
+        );
+
         $provider->delete();
 
         return redirect()->route('admin.providers.index')
             ->with('success', "Provider [{$name}] deleted.");
     }
 
-    // ─── Toggle active/inactive ───────────────────────────────────────────────
-
     public function toggle(Provider $provider)
     {
+        $old = $provider->is_active;
         $provider->update(['is_active' => !$provider->is_active]);
-
         $state = $provider->is_active ? 'enabled' : 'disabled';
+
+        $this->logUpdated('Provider', $provider->id,
+            auth('admin')->user()->name . ' ' . $state . ' provider [' . $provider->name . ']',
+            ['is_active' => ['old' => $old, 'new' => $provider->is_active]]
+        );
 
         return redirect()->route('admin.providers.index')
             ->with('success', "Provider [{$provider->name}] {$state}.");
     }
-
-    // ─── Refresh balance for one provider ────────────────────────────────────
 
     public function refreshBalance(Provider $provider)
     {
@@ -141,6 +150,11 @@ class ProviderController extends Controller
             $balance = $this->providerService->refreshBalance($provider);
 
             if ($balance !== null) {
+                $this->logActivity('balance_refreshed',
+                    auth('admin')->user()->name . ' refreshed balance for [' . $provider->name . '] — ₦' . number_format($balance, 2),
+                    'Provider', $provider->id
+                );
+
                 return redirect()->route('admin.providers.index')
                     ->with('success', "[{$provider->name}] balance refreshed: ₦" . number_format($balance, 2));
             }
@@ -154,12 +168,15 @@ class ProviderController extends Controller
         }
     }
 
-    // ─── Refresh all balances ─────────────────────────────────────────────────
-
     public function refreshAllBalances()
     {
         $results = $this->providerService->refreshAllBalances();
         $count   = count(array_filter($results, fn($b) => $b !== null));
+
+        $this->logActivity('all_balances_refreshed',
+            auth('admin')->user()->name . " refreshed all provider balances — {$count}/" . count($results) . ' succeeded',
+            'Provider', null
+        );
 
         return redirect()->route('admin.providers.index')
             ->with('success', "Balances refreshed for {$count}/" . count($results) . " provider(s).");

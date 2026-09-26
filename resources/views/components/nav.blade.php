@@ -58,7 +58,7 @@
                 </li>
 
                 <!-- Reseller Panel -->
-                <li class="nxl-item nxl-hasmenu">
+<!--                 <li class="nxl-item nxl-hasmenu">
                     <a href="javascript:void(0);" class="nxl-link">
                         <span class="nxl-micon"><i class="feather-globe"></i></span>
                         <span class="nxl-mtext">Reseller Panel</span>
@@ -86,7 +86,7 @@
                         @endif
                     </ul>
                 </li>
-
+ -->
                 <!-- Referer Menu -->
                 <li class="nxl-item nxl-hasmenu">
                     <a href="javascript:void(0);" class="nxl-link">

@@ -1,1074 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrowWorld — Social Media Growth</title>
-<meta name="description" content="GrowWorld — Real followers, real engagement, real growth across every major platform.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowWorld — Social Media Growth, Delivered</title>
+    <meta name="description" content="GrowWorld helps creators and brands grow real audiences on Instagram, TikTok, YouTube, Twitter and more. Fast, reliable, built for scale." />
+    <meta name="keyword" content="social media growth, buy followers, Instagram growth, TikTok followers, Facebook likes, Twitter engagement, social media marketing" />
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/B.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-:root{
-  --bg:#080A0F;
-  --bg2:#0D1017;
-  --surface:#111520;
-  --surface2:#161B28;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.12);
-  --lime:#C8F135;
-  --lime-dim:#9BBF1F;
-  --text:#F0F2F8;
-  --muted:#6B7A99;
-  --softer:#3A4562;
-  --white:#FFFFFF;
-}
+        :root {
+            --gw-bg:        #F5F7FF;
+            --gw-bg-2:      #EEF1FA;
+            --gw-surface:   #FFFFFF;
+            --gw-accent:    #2563EB;
+            --gw-electric:  #3B82F6;
+            --gw-gold:      #D97706;
+            --gw-ink:       #0F172A;
+            --gw-ink-2:     #1E293B;
+            --gw-muted:     #64748B;
+            --gw-soft:      #94A3B8;
+            --gw-line:      rgba(37, 99, 235, 0.14);
+            --gw-line-2:    rgba(37, 99, 235, 0.22);
+            --gw-shadow:    0 2px 20px rgba(15, 23, 42, 0.07);
+            --gw-shadow-lg: 0 8px 40px rgba(15, 23, 42, 0.12);
+        }
 
-html{scroll-behavior:smooth}
-body{
-  font-family:'Instrument Sans',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
-  cursor:none;
-}
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Manrope', sans-serif; background: var(--gw-bg); color: var(--gw-ink); overflow-x: hidden; }
 
-/* CURSOR */
-.cur{width:8px;height:8px;background:var(--lime);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transition:transform .1s,background .2s;mix-blend-mode:difference}
-.cur-ring{width:32px;height:32px;border:1px solid rgba(200,241,53,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .18s ease}
-.cur-ring.hover{transform:scale(2);border-color:rgba(200,241,53,0.7)}
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.018; pointer-events: none; z-index: 9999;
+        }
 
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;width:100%;z-index:1000;
-  padding:1.4rem 3rem;
-  display:flex;justify-content:space-between;align-items:center;
-  transition:all .4s;
-}
-nav.scrolled{
-  background:rgba(8,10,15,0.88);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-}
-.logo{
-  font-family:'Fraunces',serif;
-  font-size:1.6rem;
-  font-weight:700;
-  color:var(--white);
-  text-decoration:none;
-  letter-spacing:-0.5px;
-}
-.logo em{color:var(--lime);font-style:normal}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{
-  color:var(--muted);text-decoration:none;
-  font-size:.82rem;font-weight:500;letter-spacing:.5px;
-  transition:color .3s;
-}
-.nav-links a:hover{color:var(--text)}
-.nav-right{display:flex;gap:.8rem;align-items:center}
-.btn{
-  font-family:'Instrument Sans',sans-serif;
-  font-weight:600;font-size:.8rem;
-  padding:.6rem 1.5rem;border-radius:2px;
-  text-decoration:none;cursor:none;border:none;
-  display:inline-flex;align-items:center;gap:.4rem;
-  transition:all .25s;letter-spacing:.3px;
-}
-.btn-outline{color:var(--muted);background:transparent;border:1px solid var(--softer)}
-.btn-outline:hover{color:var(--text);border-color:var(--border2)}
-.btn-fill{background:var(--lime);color:#080A0F;font-weight:700}
-.btn-fill:hover{background:#D8FF50;transform:translateY(-1px)}
+        /* HEADER */
+        header.gw-header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1.3rem 3rem; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid transparent; transition: all 0.4s;
+        }
+        header.gw-header.gw-scrolled {
+            background: rgba(245, 247, 255, 0.94); backdrop-filter: blur(16px);
+            border-color: var(--gw-line); box-shadow: var(--gw-shadow);
+        }
+        .gw-brand { font-family: 'Anton', sans-serif; font-size: 1.7rem; letter-spacing: 1px; color: var(--gw-ink); text-decoration: none; text-transform: uppercase; }
+        .gw-brand em { font-style: normal; color: var(--gw-accent); }
+        .gw-nav { display: flex; gap: 2.4rem; list-style: none; }
+        .gw-nav a { color: var(--gw-muted); text-decoration: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; transition: color 0.3s; }
+        .gw-nav a:hover { color: var(--gw-ink); }
+        .gw-header-actions { display: flex; gap: 1rem; align-items: center; }
+        .gw-btn { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.7rem 1.7rem; border-radius: 8px; text-decoration: none; border: none; display: inline-block; transition: all 0.3s; cursor: pointer; }
+        .gw-btn-outline { color: var(--gw-muted); background: transparent; border: 1px solid rgba(100,116,139,0.3); }
+        .gw-btn-outline:hover { color: var(--gw-ink); border-color: var(--gw-ink); }
+        .gw-btn-fill { background: var(--gw-accent); color: #fff; box-shadow: 0 4px 18px rgba(37,99,235,0.28); }
+        .gw-btn-fill:hover { background: var(--gw-electric); box-shadow: 0 6px 28px rgba(59,130,246,0.38); transform: translateY(-2px); }
+        .gw-btn-lg { padding: 1rem 2.4rem; font-size: 0.88rem; }
 
-/* HERO */
-.hero{
-  min-height:100vh;
-  padding:8rem 3rem 5rem;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:4rem;
-  position:relative;
-  overflow:hidden;
-  max-width:1500px;
-  margin:0 auto;
-}
-.hero-bg-grid{
-  position:fixed;inset:0;
-  background-image:
-    linear-gradient(var(--border) 1px,transparent 1px),
-    linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:60px 60px;
-  pointer-events:none;
-  z-index:0;
-  opacity:.4;
-}
-.hero-blob{
-  position:absolute;
-  width:700px;height:700px;
-  background:radial-gradient(circle,rgba(200,241,53,0.055) 0%,transparent 65%);
-  top:-200px;right:-100px;
-  pointer-events:none;
-}
-.hero-left{position:relative;z-index:1}
-.hero-tag{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.7rem;color:var(--lime);
-  letter-spacing:2.5px;text-transform:uppercase;
-  display:inline-flex;align-items:center;gap:.7rem;
-  margin-bottom:2rem;
-  opacity:0;animation:fadeUp .8s ease forwards .2s;
-}
-.hero-tag span{
-  display:inline-block;width:28px;height:1px;background:var(--lime);
-}
-.hero h1{
-  font-family:'Fraunces',serif;
-  font-size:clamp(4.5rem,7.5vw,8.5rem);
-  line-height:.93;
-  font-weight:700;
-  letter-spacing:-2px;
-  color:var(--white);
-  opacity:0;animation:fadeUp 1s ease forwards .4s;
-}
-.hero h1 .hollow{
-  -webkit-text-stroke:1.5px rgba(240,242,248,0.22);
-  color:transparent;
-}
-.hero h1 .accent{color:var(--lime)}
-.hero-sub{
-  color:var(--muted);
-  font-size:1rem;line-height:1.75;
-  max-width:420px;margin-top:2rem;
-  opacity:0;animation:fadeUp .9s ease forwards .6s;
-}
-.hero-ctas{
-  display:flex;gap:1rem;align-items:center;
-  margin-top:2.5rem;
-  opacity:0;animation:fadeUp .9s ease forwards .75s;
-}
-.btn-hero{padding:.9rem 2.2rem;font-size:.88rem}
-.hero-proof{
-  display:flex;align-items:center;gap:1.5rem;
-  margin-top:3rem;
-  opacity:0;animation:fadeUp .9s ease forwards .9s;
-}
-.avatar-stack{display:flex}
-.avatar{
-  width:34px;height:34px;border-radius:50%;
-  border:2px solid var(--bg);
-  margin-right:-10px;
-  font-size:.7rem;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--surface2);color:var(--muted);
-}
-.avatar-stack .av1{background:#C8F135;color:#080A0F}
-.avatar-stack .av2{background:#4A9EFF;color:#fff}
-.avatar-stack .av3{background:#FF6B6B;color:#fff}
-.avatar-stack .av4{background:#A78BFA;color:#fff}
-.proof-text{font-size:.8rem;color:var(--muted);line-height:1.4}
-.proof-text strong{color:var(--text);display:block;font-size:.95rem}
+        /* HERO — centered, single column, no side panel */
+        .gw-hero { padding: 11rem 3rem 5rem; text-align: center; position: relative; overflow: hidden; }
+        .gw-hero::after {
+            content: ''; position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(37,99,235,0.1) 1px, transparent 1px);
+            background-size: 34px 34px; pointer-events: none;
+            mask-image: radial-gradient(ellipse 60% 60% at 50% 20%, black 30%, transparent 100%);
+        }
+        .gw-glow-a { position: absolute; width: 900px; height: 500px; background: radial-gradient(ellipse, rgba(37,99,235,0.1) 0%, transparent 70%); top: -160px; left: 50%; transform: translateX(-50%); pointer-events: none; }
 
-/* HERO RIGHT */
-.hero-right{
-  position:relative;z-index:1;
-  opacity:0;animation:fadeUp 1s ease forwards .5s;
-}
-.dashboard-mock{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  position:relative;
-}
-.db-topbar{
-  padding:.7rem 1rem;
-  background:var(--bg2);
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-}
-.db-dots{display:flex;gap:.4rem}
-.db-dot{width:9px;height:9px;border-radius:50%}
-.db-title{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.6rem;color:var(--muted);letter-spacing:1px;
-}
-.db-status{
-  display:flex;align-items:center;gap:.4rem;
-  font-family:'JetBrains Mono',monospace;
-  font-size:.58rem;color:#22C55E;letter-spacing:1px;
-}
-.pulse-dot{
-  width:6px;height:6px;background:#22C55E;border-radius:50%;
-  animation:pulsate 1.5s ease-in-out infinite;
-}
-.db-body{padding:1.2rem}
-.db-stats-row{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.6rem;margin-bottom:1rem;
-}
-.db-stat{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:6px;padding:.8rem;
-}
-.db-stat-num{
-  font-family:'Fraunces',serif;
-  font-size:1.5rem;font-weight:700;
-  line-height:1;color:var(--white);
-  margin-bottom:.2rem;
-}
-.db-stat-num.g{color:var(--lime)}
-.db-stat-label{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.55rem;color:var(--muted);
-  letter-spacing:1px;text-transform:uppercase;
-}
-.db-chart{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:6px;padding:1rem;margin-bottom:.8rem;
-}
-.db-chart-header{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:.8rem;
-}
-.db-chart-title{
-  font-size:.72rem;font-weight:600;color:var(--text);
-}
-.db-chart-badge{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.58rem;color:var(--lime);
-  background:rgba(200,241,53,0.1);
-  border:1px solid rgba(200,241,53,0.2);
-  padding:.15rem .5rem;border-radius:2px;
-}
-.chart-bars{display:flex;align-items:flex-end;gap:3px;height:60px}
-.bar{
-  flex:1;border-radius:2px 2px 0 0;
-  background:var(--softer);
-  transition:background .3s;
-}
-.bar.active{background:var(--lime)}
-.bar:hover{background:rgba(200,241,53,0.6)}
-.db-orders{
-  display:flex;flex-direction:column;gap:.4rem;
-  max-height:130px;overflow:hidden;position:relative;
-}
-.db-orders::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;
-  height:30px;background:linear-gradient(transparent,var(--surface));
-}
-.order-item{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:5px;padding:.55rem .8rem;
-  display:flex;align-items:center;gap:.8rem;
-  animation:slideOrder .4s ease;
-}
-@keyframes slideOrder{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
-.order-icon{
-  width:26px;height:26px;border-radius:5px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.75rem;flex-shrink:0;
-}
-.order-info{flex:1;min-width:0}
-.order-name{font-size:.7rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.order-detail{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:.1rem}
-.order-status{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.58rem;padding:.18rem .55rem;
-  border-radius:2px;flex-shrink:0;
-}
-.st-done{background:rgba(34,197,94,0.12);color:#22C55E;border:1px solid rgba(34,197,94,0.2)}
-.st-live{background:rgba(200,241,53,0.1);color:var(--lime);border:1px solid rgba(200,241,53,0.2)}
-.st-queue{background:rgba(107,122,153,0.1);color:var(--muted);border:1px solid rgba(107,122,153,0.2)}
+        .gw-kicker {
+            position: relative; font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--gw-accent);
+            letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 1.6rem;
+            display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.5rem 1.1rem;
+            border: 1px solid var(--gw-line-2); border-radius: 30px; background: var(--gw-surface);
+            opacity: 0; animation: gwRise 0.8s ease forwards 0.3s;
+        }
+        .gw-kicker i { color: #059669; font-size: 0.55rem; }
 
-/* TICKER */
-.ticker-section{
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  overflow:hidden;padding:.85rem 0;
-  background:var(--bg2);
-  position:relative;z-index:1;
-}
-.ticker-inner{display:flex;width:max-content;animation:tick 28s linear infinite}
-.t-item{
-  display:inline-flex;align-items:center;gap:.8rem;
-  padding:0 2rem;
-  font-family:'JetBrains Mono',monospace;
-  font-size:.68rem;letter-spacing:1px;
-  color:var(--softer);text-transform:uppercase;
-  white-space:nowrap;
-}
-.t-item b{color:var(--lime)}
-.t-sep{color:var(--softer);font-size:.4rem}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        .gw-hero h1 {
+            position: relative; font-family: 'Anton', sans-serif; font-size: clamp(3rem, 7vw, 6.2rem);
+            line-height: 1.02; letter-spacing: -0.5px; color: var(--gw-ink); text-transform: uppercase;
+            max-width: 950px; margin: 0 auto;
+            opacity: 0; animation: gwRise 1s ease forwards 0.5s;
+        }
+        .gw-hero h1 .pop { color: var(--gw-accent); }
 
-/* STATS ROW */
-.stats-row{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  max-width:1200px;margin:0 auto;
-  border-bottom:1px solid var(--border);
-  position:relative;z-index:1;
-}
-.stat-col{
-  padding:4rem 3rem;
-  border-right:1px solid var(--border);
-  position:relative;
-  overflow:hidden;
-}
-.stat-col:last-child{border-right:none}
-.stat-col::before{
-  content:'';position:absolute;
-  bottom:0;left:0;width:100%;height:3px;
-  background:var(--lime);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .5s ease;
-}
-.stat-col:hover::before{transform:scaleX(1)}
-.stat-big{
-  font-family:'Fraunces',serif;
-  font-size:4.5rem;font-weight:700;
-  line-height:1;color:var(--white);
-}
-.stat-big em{color:var(--lime);font-style:normal}
-.stat-desc{
-  color:var(--muted);
-  font-size:.78rem;letter-spacing:1.5px;
-  text-transform:uppercase;margin-top:.6rem;
-  font-weight:500;
-}
+        .gw-hero p.gw-sub {
+            position: relative; color: var(--gw-muted); font-size: 1.08rem; line-height: 1.75; font-weight: 500;
+            margin: 1.6rem auto 0; max-width: 560px;
+            opacity: 0; animation: gwRise 1s ease forwards 0.7s;
+        }
+        .gw-hero-actions {
+            position: relative; display: flex; gap: 1rem; align-items: center; justify-content: center;
+            margin-top: 2.2rem; opacity: 0; animation: gwRise 1s ease forwards 0.9s;
+        }
 
-/* FEATURES */
-.features-section{
-  padding:8rem 3rem;
-  max-width:1200px;margin:0 auto;
-  position:relative;z-index:1;
-}
-.section-label{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.68rem;color:var(--lime);
-  letter-spacing:2.5px;text-transform:uppercase;
-  display:flex;align-items:center;gap:.8rem;
-  margin-bottom:3.5rem;
-}
-.section-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
-.features-title{
-  font-family:'Fraunces',serif;
-  font-size:clamp(2.5rem,5vw,4.5rem);
-  font-weight:700;line-height:1.05;
-  color:var(--white);letter-spacing:-1.5px;
-  margin-bottom:5rem;
-  max-width:600px;
-}
-.feat-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  background:var(--border);
-  border:1px solid var(--border);
-  border-radius:4px;
-  overflow:hidden;
-}
-.feat-card{
-  background:var(--bg);
-  padding:2.5rem 2rem;
-  position:relative;
-  overflow:hidden;
-  transition:background .3s;
-}
-.feat-card:hover{background:var(--surface)}
-.feat-n{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.6rem;color:var(--softer);
-  letter-spacing:2px;margin-bottom:1.5rem;
-}
-.feat-icon-wrap{
-  width:44px;height:44px;
-  border:1px solid var(--border2);
-  border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:1.2rem;
-  font-size:1.1rem;
-  transition:border-color .3s,background .3s;
-}
-.feat-card:hover .feat-icon-wrap{border-color:rgba(200,241,53,0.3);background:rgba(200,241,53,0.06)}
-.feat-card h3{
-  font-size:1rem;font-weight:700;
-  color:var(--text);margin-bottom:.7rem;
-}
-.feat-card p{
-  font-size:.85rem;color:var(--muted);
-  line-height:1.65;font-weight:400;
-}
-.feat-accent-line{
-  position:absolute;bottom:0;left:0;
-  width:0;height:2px;background:var(--lime);
-  transition:width .4s ease;
-}
-.feat-card:hover .feat-accent-line{width:100%}
+        .gw-chip-stats {
+            position: relative; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+            margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--gw-line-2);
+            max-width: 800px; margin-left: auto; margin-right: auto;
+            opacity: 0; animation: gwRise 1s ease forwards 1.05s;
+        }
+        .gw-chip-stat { text-align: center; }
+        .gw-chip-stat .n { font-family: 'Anton', sans-serif; font-size: 2.2rem; color: var(--gw-ink); line-height: 1; }
+        .gw-chip-stat .n em { font-style: normal; color: var(--gw-accent); }
+        .gw-chip-stat .l { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gw-soft); margin-top: 0.4rem; }
 
-/* PLATFORMS */
-.platforms-section{
-  padding:8rem 3rem;
-  background:var(--bg2);
-  border-top:1px solid var(--border);
-  position:relative;z-index:1;
-}
-.platforms-inner{max-width:1200px;margin:0 auto}
-.platforms-header{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:4rem;align-items:end;
-  margin-bottom:4rem;
-}
-.platforms-header h2{
-  font-family:'Fraunces',serif;
-  font-size:clamp(2.5rem,5vw,4rem);
-  font-weight:700;line-height:1.05;
-  color:var(--white);letter-spacing:-1px;
-}
-.platforms-header p{
-  color:var(--muted);font-size:.92rem;
-  line-height:1.7;padding-top:1rem;
-  border-top:1px solid var(--border);
-}
+        @keyframes gwRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
-.plat-marquee{overflow:hidden;position:relative}
-.plat-marquee::before,.plat-marquee::after{
-  content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
-}
-.plat-marquee::before{left:0;background:linear-gradient(to right,var(--bg2),transparent)}
-.plat-marquee::after{right:0;background:linear-gradient(to left,var(--bg2),transparent)}
-.plat-track{display:flex;gap:12px;width:max-content;animation:platScroll 20s linear infinite}
-.plat-track:hover{animation-play-state:paused}
-.plat-pill{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:50px;
-  padding:.65rem 1.3rem;
-  display:flex;align-items:center;gap:.6rem;
-  white-space:nowrap;
-  transition:border-color .3s;
-}
-.plat-pill:hover{border-color:rgba(200,241,53,0.3)}
-.plat-pill i{font-size:1rem;color:var(--muted)}
-.plat-pill span{
-  font-size:.75rem;font-weight:600;
-  color:var(--muted);letter-spacing:.3px;
-}
-@keyframes platScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        /* GROWTH VISUAL — a live-looking bar chart instead of a scrolling card panel */
+        .gw-growth-section { padding: 4rem 3rem 5.5rem; max-width: 1100px; margin: 0 auto; }
+        .gw-growth-card { background: var(--gw-surface); border: 1px solid var(--gw-line-2); border-radius: 16px; padding: 2rem 2.2rem 1.4rem; box-shadow: var(--gw-shadow-lg); position: relative; overflow: hidden; }
+        .gw-growth-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.6rem; flex-wrap: wrap; gap: 1rem; }
+        .gw-growth-head h3 { font-size: 1rem; font-weight: 800; color: var(--gw-ink); }
+        .gw-growth-live { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 1.2px; text-transform: uppercase; color: #059669; }
+        .gw-growth-live .d { width: 6px; height: 6px; background: #059669; border-radius: 50%; animation: gwBlink 1.2s ease-in-out infinite; }
+        @keyframes gwBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .gw-bars { display: flex; align-items: flex-end; gap: 0.7rem; height: 180px; padding: 0 0.2rem; }
+        .gw-bar { flex: 1; background: linear-gradient(to top, var(--gw-accent), var(--gw-electric)); border-radius: 6px 6px 0 0; position: relative; animation: gwGrowUp 1.4s ease forwards; transform-origin: bottom; }
+        @keyframes gwGrowUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        .gw-bar-labels { display: flex; gap: 0.7rem; margin-top: 0.7rem; padding: 0 0.2rem; }
+        .gw-bar-labels span { flex: 1; text-align: center; font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--gw-soft); text-transform: uppercase; }
+        .gw-growth-ticker { margin-top: 1.6rem; border-top: 1px solid var(--gw-line-2); padding-top: 1.1rem; display: flex; align-items: center; gap: 0.7rem; }
+        .gw-growth-ticker .ic { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+        .gw-growth-ticker p { font-size: 0.82rem; color: var(--gw-muted); flex: 1; }
+        .gw-growth-ticker p strong { color: var(--gw-ink); }
+        .gw-growth-ticker p .hl { color: #059669; font-weight: 700; }
 
-/* RESELLER / API */
-.dev-section{
-  padding:8rem 3rem;
-  position:relative;overflow:hidden;
-  border-top:1px solid var(--border);
-  z-index:1;
-}
-.dev-bg{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 60% at 60% 50%,rgba(200,241,53,0.04),transparent);
-  pointer-events:none;
-}
-.dev-inner{max-width:1200px;margin:0 auto}
-.dev-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1px;background:var(--border);
-  border:1px solid var(--border);
-  border-radius:4px;overflow:hidden;
-  margin-top:4rem;
-}
-.dev-card{
-  background:var(--bg);
-  padding:3rem;
-  transition:background .3s;
-}
-.dev-card:hover{background:var(--surface)}
-.dev-card-eyebrow{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.6rem;color:var(--muted);
-  letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:1.5rem;
-}
-.dev-card h3{
-  font-family:'Fraunces',serif;
-  font-size:1.6rem;font-weight:700;
-  color:var(--white);margin-bottom:1rem;
-  letter-spacing:-.5px;
-}
-.dev-card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:2rem}
-.check-list{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem}
-.check-list li{
-  display:flex;align-items:center;gap:.75rem;
-  color:var(--muted);font-size:.85rem;
-}
-.check-list li::before{
-  content:'↗';color:var(--lime);font-weight:700;font-size:.9rem;flex-shrink:0;
-}
-.code-block{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:6px;padding:1.2rem;
-  font-family:'JetBrains Mono',monospace;
-  font-size:.7rem;line-height:1.9;
-  margin-bottom:2rem;overflow-x:auto;
-}
-.c-comment{color:var(--softer)}
-.c-method{color:#FF6B9D}
-.c-url{color:#4A9EFF}
-.c-key{color:var(--muted)}
-.c-val{color:var(--lime)}
-.dev-btns{display:flex;gap:.6rem;flex-wrap:wrap}
-.btn-dim{
-  background:rgba(200,241,53,0.06);
-  color:var(--lime-dim);
-  border:1px solid rgba(200,241,53,0.15);
-  font-size:.78rem;padding:.55rem 1.2rem;
-}
-.btn-dim:hover{background:rgba(200,241,53,0.12);border-color:rgba(200,241,53,0.3)}
+        /* PLATFORM MARQUEE — horizontal scrolling capsules instead of a grid */
+        .gw-platforms { padding: 1rem 0 5.5rem; }
+        .gw-platforms-head { max-width: 1100px; margin: 0 auto 2.4rem; padding: 0 3rem; text-align: center; }
+        .gw-platforms-head h2 { font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4.4vw, 3.2rem); color: var(--gw-ink); text-transform: uppercase; }
+        .gw-platforms-head p { color: var(--gw-muted); font-size: 0.9rem; margin-top: 0.6rem; }
+        .gw-marquee-row { overflow: hidden; border-top: 1px solid var(--gw-line-2); border-bottom: 1px solid var(--gw-line-2); padding: 1.4rem 0; background: var(--gw-surface); }
+        .gw-marquee-row.rev .gw-marquee-track { animation-direction: reverse; }
+        .gw-marquee-track { display: flex; width: max-content; gap: 1rem; animation: gwMarquee 34s linear infinite; }
+        @keyframes gwMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .gw-cap { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.3rem; border: 1px solid var(--gw-line-2); border-radius: 30px; background: var(--gw-bg); white-space: nowrap; }
+        .gw-cap i { color: var(--gw-accent); font-size: 1rem; }
+        .gw-cap span { font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.5px; color: var(--gw-ink); font-weight: 700; }
 
-/* CTA */
-.cta-section{
-  padding:10rem 3rem;
-  text-align:center;
-  position:relative;overflow:hidden;
-  border-top:1px solid var(--border);
-  background:var(--bg2);
-  z-index:1;
-}
-.cta-bg{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:900px;height:400px;
-  background:radial-gradient(ellipse,rgba(200,241,53,0.08),transparent 65%);
-  pointer-events:none;
-}
-.cta-section h2{
-  font-family:'Fraunces',serif;
-  font-size:clamp(4rem,9vw,9rem);
-  font-weight:700;line-height:.9;
-  letter-spacing:-3px;color:var(--white);
-  margin-bottom:2rem;position:relative;z-index:1;
-}
-.cta-section h2 .hollow{
-  -webkit-text-stroke:1px rgba(240,242,248,0.18);
-  color:transparent;
-}
-.cta-section p{
-  color:var(--muted);font-size:1rem;
-  max-width:420px;margin:0 auto 3rem;
-  line-height:1.7;position:relative;z-index:1;
-}
-.cta-section .btn{position:relative;z-index:1}
-.cta-note{
-  margin-top:1.5rem;
-  font-family:'JetBrains Mono',monospace;
-  font-size:.65rem;color:var(--softer);
-  letter-spacing:1.5px;position:relative;z-index:1;
-}
+        /* WHY US — alternating numbered list, not a card grid */
+        .gw-why { padding: 5.5rem 3rem; background: var(--gw-surface); border-top: 1px solid var(--gw-line-2); border-bottom: 1px solid var(--gw-line-2); }
+        .gw-why-inner { max-width: 950px; margin: 0 auto; }
+        .gw-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gw-accent); margin-bottom: 3rem; text-align: center; }
+        .gw-why-row { display: grid; grid-template-columns: 90px 1fr; gap: 1.8rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--gw-line-2); }
+        .gw-why-row:first-of-type { padding-top: 0; }
+        .gw-why-row:last-of-type { border-bottom: none; }
+        .gw-why-row .num { font-family: 'Anton', sans-serif; font-size: 2.6rem; color: var(--gw-line-2); line-height: 1; }
+        .gw-why-row .body { display: flex; gap: 1.4rem; align-items: flex-start; }
+        .gw-why-row .body i { font-size: 1.3rem; color: var(--gw-accent); margin-top: 0.2rem; flex-shrink: 0; width: 28px; }
+        .gw-why-row h3 { font-size: 1.1rem; font-weight: 800; color: var(--gw-ink); margin-bottom: 0.4rem; }
+        .gw-why-row p { color: var(--gw-muted); font-size: 0.9rem; line-height: 1.65; font-weight: 500; max-width: 560px; }
 
-/* FOOTER */
-footer{
-  background:var(--bg);
-  border-top:1px solid var(--border);
-  padding:5rem 3rem 2rem;
-  position:relative;z-index:1;
-}
-.footer-grid{
-  max-width:1200px;margin:0 auto;
-  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
-  gap:4rem;
-  padding-bottom:3rem;
-  border-bottom:1px solid var(--border);
-  margin-bottom:2rem;
-}
-.footer-brand-name{
-  font-family:'Fraunces',serif;
-  font-size:1.8rem;font-weight:700;
-  color:var(--white);margin-bottom:1rem;
-  display:block;text-decoration:none;
-}
-.footer-brand-name em{color:var(--lime);font-style:normal}
-.footer-brand p{color:var(--muted);font-size:.85rem;line-height:1.65;max-width:270px;margin-bottom:1.5rem}
-.socials{display:flex;gap:.5rem}
-.soc-link{
-  width:36px;height:36px;
-  border:1px solid var(--border);border-radius:3px;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--muted);text-decoration:none;font-size:.85rem;
-  transition:all .25s;
-}
-.soc-link:hover{border-color:var(--lime);color:var(--lime)}
-.footer-col h5{
-  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--text);margin-bottom:1.2rem;font-weight:700;
-}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
-.footer-col a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
-.footer-col a:hover{color:var(--text)}
-.footer-bottom{
-  max-width:1200px;margin:0 auto;
-  display:flex;justify-content:space-between;
-  align-items:center;flex-wrap:wrap;gap:1rem;
-}
-.footer-bottom p{
-  font-family:'JetBrains Mono',monospace;
-  font-size:.65rem;color:var(--softer);
-  letter-spacing:.5px;
-}
+        /* BUILDER SECTION — stacked, tabbed, not a 2-col grid */
+        .gw-builder { padding: 5.5rem 3rem; background: var(--gw-ink); position: relative; overflow: hidden; }
+        .gw-builder-glow { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 900px; height: 500px; background: radial-gradient(ellipse, rgba(37,99,235,0.16) 0%, transparent 70%); pointer-events: none; }
+        .gw-builder-inner { max-width: 950px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
+        .gw-builder-inner > .gw-eyebrow { color: #60A5FA; }
+        .gw-builder-inner h2 { font-family: 'Anton', sans-serif; font-size: clamp(2.2rem, 5vw, 3.6rem); color: #fff; text-transform: uppercase; margin-bottom: 1rem; line-height: 1.05; }
+        .gw-builder-inner > p.lead { color: #94A3B8; font-size: 0.95rem; max-width: 560px; margin: 0 auto 3rem; line-height: 1.7; }
+        .gw-tab-nav { display: inline-flex; gap: 0.4rem; padding: 0.35rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 2.2rem; }
+        .gw-tab-btn { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.8rem; padding: 0.6rem 1.4rem; border-radius: 8px; border: none; background: transparent; color: #94A3B8; cursor: pointer; transition: all 0.25s; }
+        .gw-tab-btn.active { background: var(--gw-accent); color: #fff; }
+        .gw-tab-panel { display: none; text-align: left; background: #0F172A; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: clamp(1.6rem, 4vw, 2.8rem); }
+        .gw-tab-panel.active { display: block; }
+        .gw-tab-panel h3 { color: #fff; font-size: 1.3rem; font-weight: 800; margin-bottom: 0.8rem; }
+        .gw-tab-panel p.desc { color: #94A3B8; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.6rem; max-width: 620px; }
+        .gw-check-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+        .gw-check-row i { width: 18px; height: 18px; min-width: 18px; background: rgba(5,150,105,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #10B981; font-size: 0.5rem; }
+        .gw-check-row span { color: #94A3B8; font-size: 0.83rem; }
+        .gw-code-block { background: #020617; border: 1px solid rgba(139,92,246,0.2); border-radius: 8px; padding: 1rem 1.15rem; margin: 1.6rem 0; font-family: 'Space Mono', monospace; font-size: 0.72rem; line-height: 1.8; overflow-x: auto; }
+        .gw-tab-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.8rem; }
 
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulsate{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(34,197,94,0)}}
+        /* CTA */
+        .gw-cta { padding: 7.5rem 3rem; text-align: center; position: relative; overflow: hidden; background: var(--gw-bg-2); border-top: 1px solid var(--gw-line-2); }
+        .gw-cta h2 { font-family: 'Anton', sans-serif; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; margin-bottom: 1.4rem; color: var(--gw-ink); text-transform: uppercase; }
+        .gw-cta h2 .pop { color: var(--gw-accent); }
+        .gw-cta p { color: var(--gw-muted); font-size: 1rem; max-width: 440px; margin: 0 auto 2.4rem; line-height: 1.7; }
 
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-.reveal.vis{opacity:1;transform:none}
+        /* FOOTER */
+        .gw-footer { background: var(--gw-ink-2); border-top: 1px solid rgba(255,255,255,0.07); padding: 3.6rem 3rem 2rem; }
+        .gw-footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.6rem; padding-bottom: 2.6rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .gw-footer-brand span { font-family: 'Anton', sans-serif; font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 0.9rem; display: block; color: #fff; text-transform: uppercase; }
+        .gw-footer-brand em { font-style: normal; color: var(--gw-electric); }
+        .gw-footer-brand p { color: #64748B; font-size: 0.87rem; line-height: 1.65; max-width: 280px; margin-bottom: 1.4rem; }
+        .gw-social-row { display: flex; gap: 0.55rem; }
+        .gw-social-btn { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #64748B; text-decoration: none; font-size: 0.88rem; transition: all 0.3s; }
+        .gw-social-btn:hover { border-color: var(--gw-electric); color: var(--gw-electric); }
+        .gw-footer-col h4 { font-size: 0.68rem; letter-spacing: 2.4px; text-transform: uppercase; color: #fff; margin-bottom: 1.4rem; font-weight: 800; }
+        .gw-footer-col ul { list-style: none; }
+        .gw-footer-col li { margin-bottom: 0.75rem; }
+        .gw-footer-col a { color: #64748B; text-decoration: none; font-size: 0.87rem; transition: color 0.3s; }
+        .gw-footer-col a:hover { color: #fff; }
+        .gw-footer-col .gw-contact { color: #64748B; font-size: 0.84rem; display: flex; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.75rem; }
+        .gw-footer-col .gw-contact i { color: var(--gw-electric); margin-top: 2px; flex-shrink: 0; }
+        .gw-footer-bottom { max-width: 1400px; margin: 1.8rem auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .gw-footer-bottom p { color: #475569; font-size: 0.77rem; font-family: 'Space Mono', monospace; }
 
-/* RESPONSIVE */
-@media(max-width:1024px){
-  .hero{grid-template-columns:1fr;padding:7rem 2rem 4rem}
-  .hero-right{display:none}
-  .stats-row{grid-template-columns:1fr}
-  .stat-col{border-right:none;border-bottom:1px solid var(--border);padding:2.5rem 2rem}
-  .feat-grid{grid-template-columns:1fr}
-  .platforms-header{grid-template-columns:1fr}
-  .dev-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
-  nav{padding:1.2rem 1.5rem}
-  .nav-links{display:none}
-  .features-section,.platforms-section,.dev-section,.cta-section{padding:5rem 1.5rem}
-}
-@media(max-width:600px){
-  footer{padding:3rem 1.5rem 2rem}
-  .footer-grid{grid-template-columns:1fr}
-  .cta-section h2{letter-spacing:-2px}
-}
+        .gw-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .gw-reveal.gw-in { opacity: 1; transform: translateY(0); }
 
-/* ICON SUBSTITUTES */
-.ico{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
-</style>
+        @media (max-width: 900px) {
+            header.gw-header { padding: 1.1rem 1.5rem; }
+            .gw-nav { display: none; }
+            .gw-hero { padding: 7.5rem 1.5rem 3.5rem; }
+            .gw-chip-stats { gap: 1.8rem; }
+            .gw-growth-section { padding: 3rem 1.5rem 4rem; }
+            .gw-bars { height: 130px; }
+            .gw-platforms-head { padding: 0 1.5rem; }
+            .gw-why { padding: 3.6rem 1.5rem; }
+            .gw-why-row { grid-template-columns: 50px 1fr; gap: 1rem; }
+            .gw-why-row .num { font-size: 1.8rem; }
+            .gw-why-row .body { flex-direction: column; gap: 0.6rem; }
+            .gw-builder { padding: 3.6rem 1.5rem; }
+            .gw-cta { padding: 4.6rem 1.5rem; }
+            .gw-footer { padding: 2.6rem 1.5rem 1.8rem; }
+            .gw-footer-grid { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+            .gw-footer-bottom { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 500px) {
+            .gw-footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="cur" id="cur"></div>
-<div class="cur-ring" id="curRing"></div>
-<div class="hero-bg-grid"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">Grow<em>World</em></a>
-  <ul class="nav-links">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#platforms">Platforms</a></li>
-    <li><a href="#dev">API</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="/login" class="btn btn-outline">Log in</a>
-    <a href="/register" class="btn btn-fill">Get Started →</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-blob"></div>
-
-  <div class="hero-left">
-    <div class="hero-tag"><span></span>Social Media Growth Platform</div>
-    <h1>
-      Grow<br>
-      <span class="hollow">Your</span><br>
-      <span class="accent">World.</span>
-    </h1>
-    <p class="hero-sub">Real followers, real engagement, real results — across Instagram, TikTok, YouTube, and 13 more platforms. Built for creators who mean business.</p>
-    <div class="hero-ctas">
-      <a href="/register" class="btn btn-fill btn-hero">Start Growing →</a>
-      <a href="#features" class="btn btn-outline btn-hero">See How It Works</a>
-    </div>
-    <div class="hero-proof">
-      <div class="avatar-stack">
-        <div class="avatar av1">TK</div>
-        <div class="avatar av2">SR</div>
-        <div class="avatar av3">AO</div>
-        <div class="avatar av4">LF</div>
-        <div class="avatar">+</div>
-      </div>
-      <div class="proof-text">
-        <strong>50,000+ creators</strong>
-        growing their audience right now
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="dashboard-mock">
-      <div class="db-topbar">
-        <div class="db-dots">
-          <div class="db-dot" style="background:#FF5F57"></div>
-          <div class="db-dot" style="background:#FFBD2E"></div>
-          <div class="db-dot" style="background:#28C840"></div>
-        </div>
-        <span class="db-title">GROWWORLD DASHBOARD</span>
-        <div class="db-status"><div class="pulse-dot"></div>LIVE</div>
-      </div>
-      <div class="db-body">
-        <div class="db-stats-row">
-          <div class="db-stat">
-            <div class="db-stat-num g" id="dbFollowers">87.4K</div>
-            <div class="db-stat-label">Followers Added</div>
-          </div>
-          <div class="db-stat">
-            <div class="db-stat-num">2,341</div>
-            <div class="db-stat-label">Orders Today</div>
-          </div>
-          <div class="db-stat">
-            <div class="db-stat-num" style="font-size:1.1rem">99.9%</div>
-            <div class="db-stat-label">Success Rate</div>
-          </div>
-        </div>
-
-        <div class="db-chart">
-          <div class="db-chart-header">
-            <span class="db-chart-title">Growth This Week</span>
-            <span class="db-chart-badge">↑ 34.2%</span>
-          </div>
-          <div class="chart-bars" id="chartBars"></div>
-        </div>
-
-        <div class="db-orders" id="ordersContainer">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker-section">
-  <div class="ticker-inner">
-    <span class="t-item"><b>IG</b> Followers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TT</b> Likes <span class="t-sep">●</span></span>
-    <span class="t-item"><b>YT</b> Subscribers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>FB</b> Page Likes <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TW</b> Followers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>SP</b> Streams <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TG</b> Members <span class="t-sep">●</span></span>
-    <span class="t-item"><b>LI</b> Connections <span class="t-sep">●</span></span>
-    <span class="t-item"><b>SC</b> Plays <span class="t-sep">●</span></span>
-    <span class="t-item"><b>DC</b> Members <span class="t-sep">●</span></span>
-    <span class="t-item"><b>IG</b> Followers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TT</b> Likes <span class="t-sep">●</span></span>
-    <span class="t-item"><b>YT</b> Subscribers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>FB</b> Page Likes <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TW</b> Followers <span class="t-sep">●</span></span>
-    <span class="t-item"><b>SP</b> Streams <span class="t-sep">●</span></span>
-    <span class="t-item"><b>TG</b> Members <span class="t-sep">●</span></span>
-    <span class="t-item"><b>LI</b> Connections <span class="t-sep">●</span></span>
-    <span class="t-item"><b>SC</b> Plays <span class="t-sep">●</span></span>
-    <span class="t-item"><b>DC</b> Members <span class="t-sep">●</span></span>
-  </div>
-</div>
-
-<!-- STATS -->
-<div class="stats-row">
-  <div class="stat-col reveal">
-    <div class="stat-big">50K<em>+</em></div>
-    <div class="stat-desc">Happy Customers</div>
-  </div>
-  <div class="stat-col reveal">
-    <div class="stat-big">10M<em>+</em></div>
-    <div class="stat-desc">Orders Delivered</div>
-  </div>
-  <div class="stat-col reveal">
-    <div class="stat-big">99.9<em>%</em></div>
-    <div class="stat-desc">Success Rate</div>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<section id="features" class="features-section">
-  <div class="section-label">Why GrowWorld</div>
-  <h2 class="features-title reveal">Everything you need to grow — nothing you don't.</h2>
-  <div class="feat-grid">
-    <div class="feat-card reveal">
-      <div class="feat-n">01</div>
-      <div class="feat-icon-wrap">⚡</div>
-      <h3>Instant Delivery</h3>
-      <p>Orders start within minutes. Our automated pipeline processes and fulfills without delay.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-    <div class="feat-card reveal">
-      <div class="feat-n">02</div>
-      <div class="feat-icon-wrap">🛡</div>
-      <h3>Safe & Compliant</h3>
-      <p>No credential access, no suspicious shortcuts. Every method stays within platform guidelines.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-    <div class="feat-card reveal">
-      <div class="feat-n">03</div>
-      <div class="feat-icon-wrap">👥</div>
-      <h3>Real Engagement</h3>
-      <p>No bots, no ghost accounts. Authentic engagement that actually moves the algorithm.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-    <div class="feat-card reveal">
-      <div class="feat-n">04</div>
-      <div class="feat-icon-wrap">🎧</div>
-      <h3>Always-On Support</h3>
-      <p>Got a question at 2am? We respond fast — day, night, weekends. No long queues.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-    <div class="feat-card reveal">
-      <div class="feat-n">05</div>
-      <div class="feat-icon-wrap">💰</div>
-      <h3>Honest Pricing</h3>
-      <p>Competitive rates with bulk discounts built in. Your growth shouldn't cost a fortune.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-    <div class="feat-card reveal">
-      <div class="feat-n">06</div>
-      <div class="feat-icon-wrap">↩</div>
-      <h3>Refund Guarantee</h3>
-      <p>Something off? We fix it. A straightforward refund policy — no hoops to jump through.</p>
-      <div class="feat-accent-line"></div>
-    </div>
-  </div>
-</section>
-
-<!-- PLATFORMS -->
-<section id="platforms" class="platforms-section">
-  <div class="platforms-inner">
-    <div class="section-label reveal">Coverage</div>
-    <div class="platforms-header">
-      <h2 class="reveal">16 Platforms.<br>One Dashboard.</h2>
-      <p class="reveal">Manage your growth across every major social platform from a single, unified workspace. No tab-switching, no juggling.</p>
-    </div>
-    <div class="plat-marquee reveal">
-      <div class="plat-track" id="platTrack">
-        <div class="plat-pill"><span>📷</span><span>Instagram</span></div>
-        <div class="plat-pill"><span>🎵</span><span>TikTok</span></div>
-        <div class="plat-pill"><span>▶️</span><span>YouTube</span></div>
-        <div class="plat-pill"><span>👍</span><span>Facebook</span></div>
-        <div class="plat-pill"><span>🐦</span><span>Twitter / X</span></div>
-        <div class="plat-pill"><span>🎧</span><span>Spotify</span></div>
-        <div class="plat-pill"><span>✈️</span><span>Telegram</span></div>
-        <div class="plat-pill"><span>☁️</span><span>SoundCloud</span></div>
-        <div class="plat-pill"><span>💼</span><span>LinkedIn</span></div>
-        <div class="plat-pill"><span>📌</span><span>Pinterest</span></div>
-        <div class="plat-pill"><span>👻</span><span>Snapchat</span></div>
-        <div class="plat-pill"><span>🎮</span><span>Twitch</span></div>
-        <div class="plat-pill"><span>💬</span><span>Discord</span></div>
-        <div class="plat-pill"><span>🤝</span><span>Reddit</span></div>
-        <div class="plat-pill"><span>📱</span><span>WhatsApp</span></div>
-        <div class="plat-pill"><span>🎙</span><span>Clubhouse</span></div>
-        <div class="plat-pill"><span>📷</span><span>Instagram</span></div>
-        <div class="plat-pill"><span>🎵</span><span>TikTok</span></div>
-        <div class="plat-pill"><span>▶️</span><span>YouTube</span></div>
-        <div class="plat-pill"><span>👍</span><span>Facebook</span></div>
-        <div class="plat-pill"><span>🐦</span><span>Twitter / X</span></div>
-        <div class="plat-pill"><span>🎧</span><span>Spotify</span></div>
-        <div class="plat-pill"><span>✈️</span><span>Telegram</span></div>
-        <div class="plat-pill"><span>☁️</span><span>SoundCloud</span></div>
-        <div class="plat-pill"><span>💼</span><span>LinkedIn</span></div>
-        <div class="plat-pill"><span>📌</span><span>Pinterest</span></div>
-        <div class="plat-pill"><span>👻</span><span>Snapchat</span></div>
-        <div class="plat-pill"><span>🎮</span><span>Twitch</span></div>
-        <div class="plat-pill"><span>💬</span><span>Discord</span></div>
-        <div class="plat-pill"><span>🤝</span><span>Reddit</span></div>
-        <div class="plat-pill"><span>📱</span><span>WhatsApp</span></div>
-        <div class="plat-pill"><span>🎙</span><span>Clubhouse</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEV / API -->
-<section id="dev" class="dev-section">
-  <div class="dev-bg"></div>
-  <div class="dev-inner">
-    <div class="section-label reveal">For Resellers & Developers</div>
-    <h2 class="features-title reveal">Build on<br><span style="color:var(--lime)">GrowWorld.</span></h2>
-    <div class="dev-grid">
-      <!-- Reseller -->
-      <div class="dev-card reveal">
-        <div class="dev-card-eyebrow">01 — Reseller Panel</div>
-        <h3>Your Own SMM Panel</h3>
-        <p>Sell our services under your own brand. Set your prices, manage your customers, keep 100% of your margin. No setup fees.</p>
-        <ul class="check-list">
-          <li>Custom pricing on all services</li>
-          <li>Manage customers & transactions</li>
-          <li>Instant order fulfillment</li>
-          <li>500+ services across all platforms</li>
+    <header class="gw-header" id="gwHeader">
+        <a href="#" class="gw-brand">Grow<em>World</em></a>
+        <ul class="gw-nav">
+            <li><a href="#gw-why">Why Us</a></li>
+            <li><a href="#gw-platforms">Platforms</a></li>
+            <li><a href="{{ route('api.docs') }}">Developers</a></li>
+            <li><a href="#gw-contact">Contact</a></li>
         </ul>
-        <a href="/register" class="btn btn-fill">Start Reselling →</a>
-      </div>
-      <!-- API -->
-      <div class="dev-card reveal">
-        <div class="dev-card-eyebrow">02 — Developer API</div>
-        <h3>Integrate via REST API</h3>
-        <p>Connect GrowWorld directly to your app, bot, or panel. Simple POST requests, instant responses. Up in minutes.</p>
-        <div class="code-block">
-<span class="c-comment">// Get all services</span>
-<span class="c-method">POST</span> <span class="c-url">/api/v2</span>
-
-<span class="c-key">action</span> = <span class="c-val">"services"</span>
-<span class="c-key">key</span>    = <span class="c-val">"gw_xxxxxxxxxxxx"</span></div>
-        <div class="dev-btns">
-          <a href="/api/docs" class="btn btn-dim">📖 API Docs</a>
-          <a href="/register" class="btn btn-fill">Get API Key →</a>
-          <a href="/api/test" class="btn btn-dim">🧪 Test API</a>
+        <div class="gw-header-actions">
+            <a href="/login" class="gw-btn gw-btn-outline">Sign In</a>
+            <a href="/register" class="gw-btn gw-btn-fill">Get Started</a>
         </div>
-      </div>
-    </div>
+    </header>
 
-    <!-- API stats bar -->
-    <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 4px 4px;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <div style="display:flex;gap:3rem;flex-wrap:wrap">
-        <div>
-          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">500<span style="color:var(--lime)">+</span></div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Services</div>
+    <section class="gw-hero">
+        <div class="gw-glow-a"></div>
+        <div class="gw-kicker"><i class="fas fa-circle"></i> Trusted by 42,000+ creators</div>
+        <h1>Build A Bigger <span class="pop">Reach</span>, Without The Guesswork</h1>
+        <p class="gw-sub">GrowWorld helps creators and brands grow Instagram, TikTok, YouTube and more with real, lasting engagement — fast turnaround, transparent pricing, and a team that actually answers.</p>
+        <div class="gw-hero-actions">
+            <a href="/register" class="gw-btn gw-btn-fill gw-btn-lg">Launch Your Growth</a>
+            <a href="#gw-why" class="gw-btn gw-btn-outline gw-btn-lg">Explore Plans</a>
         </div>
-        <div>
-          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">99.9<span style="color:var(--lime)">%</span></div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Uptime</div>
+
+        <div class="gw-chip-stats">
+            <div class="gw-chip-stat"><div class="n">42K<em>+</em></div><div class="l">Creators Served</div></div>
+            <div class="gw-chip-stat"><div class="n">8M<em>+</em></div><div class="l">Deliveries Done</div></div>
+            <div class="gw-chip-stat"><div class="n">99.8<em>%</em></div><div class="l">Completion Rate</div></div>
+            <div class="gw-chip-stat"><div class="n">&lt;220<em>ms</em></div><div class="l">Avg API Response</div></div>
         </div>
-        <div>
-          <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--white)">&lt;200<span style="color:var(--lime)">ms</span></div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px">Avg Response</div>
+    </section>
+
+    <section class="gw-growth-section">
+        <div class="gw-growth-card gw-reveal">
+            <div class="gw-growth-head">
+                <h3>Deliveries this week</h3>
+                <div class="gw-growth-live"><div class="d"></div> Live</div>
+            </div>
+            <div class="gw-bars" id="gwBars"></div>
+            <div class="gw-bar-labels">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="gw-growth-ticker">
+                <div class="ic" id="gwTickerIcon" style="background:#E1306C18;border:1px solid #E1306C30;"><i class="fab fa-instagram" style="color:#E1306C"></i></div>
+                <p id="gwTickerText"><strong>Tolani A.</strong> just received <span class="hl">+1,000 followers</span></p>
+            </div>
         </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:.6rem">
-        <div style="width:7px;height:7px;background:#22C55E;border-radius:50%;box-shadow:0 0 8px rgba(34,197,94,.5);animation:pulsate 1.5s ease-in-out infinite"></div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase">API Operational</span>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-bg"></div>
-  <h2 class="reveal">
-    Go<br>
-    <span class="hollow">Viral</span><br>
-    Now.
-  </h2>
-  <p class="reveal">Join 50,000+ creators and brands growing their presence with GrowWorld.</p>
-  <a href="/register" class="btn btn-fill btn-hero reveal">Create Free Account →</a>
-  <div class="cta-note reveal">No credit card required · Instant access</div>
-</section>
+    <section id="gw-platforms" class="gw-platforms">
+        <div class="gw-platforms-head gw-reveal">
+            <h2>Every Network, One Dashboard</h2>
+            <p>Sixteen platforms, zero switching between tools.</p>
+        </div>
+        <div class="gw-marquee-row">
+            <div class="gw-marquee-track" id="gwMarqueeA"></div>
+        </div>
+        <div class="gw-marquee-row rev">
+            <div class="gw-marquee-track" id="gwMarqueeB"></div>
+        </div>
+    </section>
 
-<!-- FOOTER -->
-<footer id="contact">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="#" class="footer-brand-name">Grow<em>World</em></a>
-      <p>Your trusted partner for social media growth worldwide. Safe, fast, and built for real results.</p>
-      <div class="socials">
-        <a href="https://whatsapp.com/channel/0029Vb7I1e3JuyAL31rIia0r" target="_blank" class="soc-link">W</a>
-        <a href="https://www.tiktok.com/@Virextra3928" target="_blank" class="soc-link">T</a>
-        <a href="#" class="soc-link">𝕏</a>
-        <a href="#" class="soc-link">IG</a>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h5>Navigate</h5>
-      <ul>
-        <li><a href="/login">Log In</a></li>
-        <li><a href="/register">Sign Up</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#platforms">Platforms</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Legal</h5>
-      <ul>
-        <li><a href="/faq">FAQ</a></li>
-        <li><a href="/terms-of-use">Terms of Use</a></li>
-        <li><a href="/refund-policy">Refund Policy</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Contact</h5>
-      <ul>
-        <li><a href="mailto:info@growworld.xyz">info@growworld.xyz</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 GrowWorld. All rights reserved.</p>
-    <p>Operated by Phastverse Enterprise.</p>
-  </div>
-</footer>
+    <section id="gw-why" class="gw-why">
+        <div class="gw-why-inner">
+            <div class="gw-eyebrow gw-reveal">What Sets Us Apart</div>
 
-<script>
-// CURSOR
-const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  cur.style.left=mx-4+'px';cur.style.top=my-4+'px';
-});
-(function animate(){
-  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
-  ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';
-  requestAnimationFrame(animate);
-})();
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
-  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
-});
+            <div class="gw-why-row gw-reveal">
+                <div class="num">01</div>
+                <div class="body"><i class="fas fa-bolt"></i><div><h3>Starts Fast</h3><p>Most orders begin processing within minutes — an automated queue means no manual waiting on our end.</p></div></div>
+            </div>
+            <div class="gw-why-row gw-reveal">
+                <div class="num">02</div>
+                <div class="body"><i class="fas fa-user-shield"></i><div><h3>No Password Needed</h3><p>We never ask for your login credentials. Every delivery method stays within each platform's own rules.</p></div></div>
+            </div>
+            <div class="gw-why-row gw-reveal">
+                <div class="num">03</div>
+                <div class="body"><i class="fas fa-fingerprint"></i><div><h3>Genuine Engagement</h3><p>Real profiles, not throwaway bots — engagement that's built to actually hold and actually count.</p></div></div>
+            </div>
+            <div class="gw-why-row gw-reveal">
+                <div class="num">04</div>
+                <div class="body"><i class="fas fa-comments"></i><div><h3>Humans On Call</h3><p>Real replies from real people, any hour. No bouncing between bots to reach someone useful.</p></div></div>
+            </div>
+            <div class="gw-why-row gw-reveal">
+                <div class="num">05</div>
+                <div class="body"><i class="fas fa-percentage"></i><div><h3>Fair, Scalable Pricing</h3><p>Bulk discounts that actually scale with you, so growth never outpaces your budget.</p></div></div>
+            </div>
+            <div class="gw-why-row gw-reveal">
+                <div class="num">06</div>
+                <div class="body"><i class="fas fa-rotate-left"></i><div><h3>Backed By A Guarantee</h3><p>If a delivery falls short, we fix it or refund it. Simple policy, no runaround.</p></div></div>
+            </div>
+        </div>
+    </section>
 
-// NAV SCROLL
-window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+    <section class="gw-builder">
+        <div class="gw-builder-glow"></div>
+        <div class="gw-builder-inner">
+            <div class="gw-eyebrow gw-reveal">For Partners &amp; Developers</div>
+            <h2 class="gw-reveal">Extend GrowWorld</h2>
+            <p class="lead gw-reveal">Launch your own reseller storefront or wire GrowWorld straight into your product with our API — your brand, our infrastructure.</p>
 
-// REVEAL
-const io=new IntersectionObserver(entries=>entries.forEach((e,i)=>{
-  if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*80);io.unobserve(e.target)}
-}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+            <div class="gw-tab-nav gw-reveal">
+                <button class="gw-tab-btn active" onclick="gwSwitchTab('reseller')">Reseller Storefront</button>
+                <button class="gw-tab-btn" onclick="gwSwitchTab('api')">Developer API</button>
+            </div>
 
-// CHART BARS
-const heights=[30,45,38,52,40,62,55,70,58,85,68,90,75,95,80];
-const chartBars=document.getElementById('chartBars');
-heights.forEach((h,i)=>{
-  const b=document.createElement('div');
-  b.className='bar'+(i>=12?' active':'');
-  b.style.height=h+'%';
-  chartBars.appendChild(b);
-});
+            <div class="gw-tab-panel active gw-reveal" id="gw-tab-reseller">
+                <h3>Run It As Your Own</h3>
+                <p class="desc">White-label our catalog under your brand. Set your own prices, own your customer base, and keep every bit of margin — no setup cost, just fund your balance.</p>
+                <div class="gw-check-row"><i class="fas fa-check"></i><span>Set your own pricing on every service</span></div>
+                <div class="gw-check-row"><i class="fas fa-check"></i><span>Full customer &amp; order management</span></div>
+                <div class="gw-check-row"><i class="fas fa-check"></i><span>Orders fulfilled automatically</span></div>
+                <div class="gw-check-row"><i class="fas fa-check"></i><span>450+ services across every network</span></div>
+                <div class="gw-tab-actions">
+                    <a href="/register" class="gw-btn gw-btn-fill">Become A Reseller &nbsp;<i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
 
-// LIVE ORDERS
-const orders=[
-  {icon:'📷',bg:'#E1306C',name:'Tolani A. — Instagram',detail:'+1,000 followers',status:'st-done',label:'DONE'},
-  {icon:'🎵',bg:'#111',name:'Marcus C. — TikTok',detail:'+5K likes',status:'st-live',label:'LIVE'},
-  {icon:'▶️',bg:'#FF0000',name:'Kwame B. — YouTube',detail:'+500 subscribers',status:'st-done',label:'DONE'},
-  {icon:'🐦',bg:'#1DA1F2',name:'Ryan M. — Twitter/X',detail:'+800 followers',status:'st-queue',label:'QUEUE'},
-  {icon:'📷',bg:'#E1306C',name:'Priya K. — Instagram',detail:'+2K post likes',status:'st-done',label:'DONE'},
-  {icon:'✈️',bg:'#0088cc',name:'Fatima R. — Telegram',detail:'+300 members',status:'st-live',label:'LIVE'},
-  {icon:'🎧',bg:'#1DB954',name:'Luca F. — Spotify',detail:'+10K streams',status:'st-done',label:'DONE'},
-  {icon:'👍',bg:'#1877F2',name:'David O. — Facebook',detail:'+700 page likes',status:'st-queue',label:'QUEUE'},
-];
-let orderIdx=0;
-const ordersContainer=document.getElementById('ordersContainer');
-function addOrder(){
-  const o=orders[orderIdx%orders.length];orderIdx++;
-  const el=document.createElement('div');
-  el.className='order-item';
-  el.innerHTML=`<div class="order-icon" style="background:${o.bg}22;border:1px solid ${o.bg}33">${o.icon}</div>
-<div class="order-info"><div class="order-name">${o.name}</div><div class="order-detail">${o.detail}</div></div>
-<div class="order-status ${o.status}">${o.label}</div>`;
-  ordersContainer.insertBefore(el,ordersContainer.firstChild);
-  while(ordersContainer.children.length>4)ordersContainer.removeChild(ordersContainer.lastChild);
-}
-addOrder();addOrder();addOrder();addOrder();
-setInterval(addOrder,2800);
+            <div class="gw-tab-panel gw-reveal" id="gw-tab-api">
+                <h3>Wire It Into Your App</h3>
+                <p class="desc">Plug GrowWorld into your own bot, panel, or product with a clean REST API. Grab a key and you're placing orders within minutes.</p>
+                <div class="gw-code-block">
+                    <div style="color:#475569;margin-bottom:0.3rem;">// Fetch the service catalog</div>
+                    <div><span style="color:#8B5CF6;">POST</span> <span style="color:#60A5FA;">{{ url('/api/v2') }}</span></div>
+                    <div style="margin-top:0.5rem;"><span style="color:#94A3B8;">action</span> <span style="color:#475569;">=</span> <span style="color:#10B981;">"services"</span></div>
+                    <div><span style="color:#94A3B8;">key</span> <span style="color:#475569;">=</span> <span style="color:#10B981;">"gwk_xxxxxxxxxxxx"</span></div>
+                </div>
+                <div class="gw-tab-actions">
+                    <a href="{{ route('api.docs') }}" class="gw-btn" style="background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.3);"><i class="fas fa-book"></i>&nbsp; Read Docs</a>
+                    <a href="/register" class="gw-btn gw-btn-fill">Get A Key &nbsp;<i class="fas fa-key"></i></a>
+                    <a href="{{ route('api.test') }}" class="gw-btn" style="background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.3);"><i class="fas fa-flask"></i>&nbsp; Try It Live</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-// SMOOTH SCROLL
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
-});
-</script>
+    <section class="gw-cta">
+        <h2 class="gw-reveal">Ready To <span class="pop">Grow?</span></h2>
+        <p class="gw-reveal">Join 42,000+ creators and brands already scaling their presence with GrowWorld.</p>
+        <a href="/register" class="gw-btn gw-btn-fill gw-btn-lg gw-reveal">Create Free Account</a>
+    </section>
+
+    <footer class="gw-footer" id="gw-contact">
+        <div class="gw-footer-grid">
+            <div class="gw-footer-brand">
+                <span>Grow<em>World</em></span>
+                <p>Real growth for creators and brands worldwide — fast, safe, and built to last.</p>
+                <div class="gw-social-row">
+                    <a href="#" target="_blank" class="gw-social-btn"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" target="_blank" class="gw-social-btn"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="gw-social-btn"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="gw-social-btn"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="gw-footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="/login">Sign In</a></li>
+                    <li><a href="/register">Create Account</a></li>
+                    <li><a href="#gw-why">Why Us</a></li>
+                    <li><a href="#gw-platforms">Platforms</a></li>
+                </ul>
+            </div>
+            <div class="gw-footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/terms-of-use">Terms of Use</a></li>
+                    <li><a href="/refund-policy">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="gw-footer-col">
+                <h4>Reach Us</h4>
+                <div class="gw-contact"><i class="fas fa-envelope"></i> hello@growworld.co</div>
+            </div>
+        </div>
+        <div class="gw-footer-bottom">
+            <p>© 2025 GrowWorld. All rights reserved.</p>
+            <p>GrowWorld is operated independently.</p>
+        </div>
+    </footer>
+
+    <script>
+    // GROWTH BARS
+    const gwBarsEl = document.getElementById('gwBars');
+    const gwBarValues = [58, 72, 65, 88, 76, 94, 100];
+    gwBarsEl.innerHTML = gwBarValues.map((v, i) => `<div class="gw-bar" style="height:${v}%;animation-delay:${i * 0.08}s"></div>`).join('');
+
+    // GROWTH TICKER TEXT ROTATION
+    const gwTickerEvents = [
+        { icon: 'fab fa-instagram', color: '#E1306C', text: '<strong>Tolani A.</strong> just received <span class="hl">+1,000 followers</span>' },
+        { icon: 'fab fa-tiktok', color: '#111827', text: '<strong>Sofia R.</strong> gained <span class="hl">+5,000 likes</span> on a video' },
+        { icon: 'fab fa-youtube', color: '#FF0000', text: '<strong>KwameBuilds</strong> hit <span class="hl">+2,000 subscribers</span>' },
+        { icon: 'fab fa-whatsapp', color: '#25D366', text: '<strong>Emeka B.</strong> added <span class="hl">+500 group members</span>' },
+        { icon: 'fab fa-twitter', color: '#1DA1F2', text: '<strong>Ryan B.</strong> got <span class="hl">+800 followers</span>' },
+        { icon: 'fab fa-spotify', color: '#1DB954', text: '<strong>Luca F.</strong> picked up <span class="hl">+10,000 streams</span>' },
+    ];
+    let gwTickerIndex = 0;
+    const gwTickerIcon = document.getElementById('gwTickerIcon');
+    const gwTickerText = document.getElementById('gwTickerText');
+    setInterval(() => {
+        gwTickerIndex = (gwTickerIndex + 1) % gwTickerEvents.length;
+        const e = gwTickerEvents[gwTickerIndex];
+        gwTickerIcon.style.background = e.color + '18';
+        gwTickerIcon.style.border = '1px solid ' + e.color + '30';
+        gwTickerIcon.innerHTML = `<i class="${e.icon}" style="color:${e.color}"></i>`;
+        gwTickerText.innerHTML = e.text;
+    }, 3200);
+
+    // PLATFORM MARQUEE
+    const gwPlatformsA = [
+        ['fa-instagram','Instagram'], ['fa-tiktok','TikTok'], ['fa-youtube','YouTube'], ['fa-facebook','Facebook'],
+        ['fa-twitter','Twitter / X'], ['fa-spotify','Spotify'], ['fa-telegram','Telegram'], ['fa-soundcloud','SoundCloud'],
+    ];
+    const gwPlatformsB = [
+        ['fa-linkedin','LinkedIn'], ['fa-pinterest','Pinterest'], ['fa-snapchat','Snapchat'], ['fa-twitch','Twitch'],
+        ['fa-discord','Discord'], ['fa-reddit','Reddit'], ['fa-whatsapp','WhatsApp'],
+    ];
+    function gwBuildMarquee(list) {
+        const caps = list.map(([icon, name]) => `<div class="gw-cap"><i class="fab ${icon}"></i><span>${name}</span></div>`).join('');
+        return caps + caps;
+    }
+    document.getElementById('gwMarqueeA').innerHTML = gwBuildMarquee(gwPlatformsA);
+    document.getElementById('gwMarqueeB').innerHTML = gwBuildMarquee(gwPlatformsB);
+
+    // TABS
+    function gwSwitchTab(name) {
+        document.querySelectorAll('.gw-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.gw-tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelector(`.gw-tab-btn[onclick="gwSwitchTab('${name}')"]`).classList.add('active');
+        document.getElementById(`gw-tab-${name}`).classList.add('active');
+    }
+
+    // HEADER SCROLL STATE
+    const gwHeader = document.getElementById('gwHeader');
+    window.addEventListener('scroll', () => { gwHeader.classList.toggle('gw-scrolled', window.scrollY > 60); });
+
+    // REVEAL ON SCROLL
+    const gwReveals = document.querySelectorAll('.gw-reveal');
+    const gwObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('gw-in'), i * 80);
+                gwObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    gwReveals.forEach(el => gwObserver.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+    </script>
 </body>
 </html>

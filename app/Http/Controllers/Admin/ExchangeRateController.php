@@ -1,29 +1,27 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ExchangeRate;
 use App\Models\Provider;
 use App\Services\CurrencyService;
+use App\Traits\LogsAdminActivity;
 use Illuminate\Http\Request;
 
 class ExchangeRateController extends Controller
 {
-    /**
-     * Show all cached rates + provider currency summary.
-     */
+    use LogsAdminActivity;
+
     public function index()
     {
         $rates     = CurrencyService::getCachedRates();
         $providers = Provider::orderBy('priority')->get(['id', 'name', 'currency', 'is_active']);
 
+        $this->logActivity('viewed', auth('admin')->user()->name . ' viewed exchange rates', 'ExchangeRate', null);
+
         return view('admin.exchange-rates.index', compact('rates', 'providers'));
     }
 
-    /**
-     * Force-refresh a single rate pair.
-     */
     public function refresh(Request $request)
     {
         $request->validate([
@@ -38,19 +36,31 @@ class ExchangeRateController extends Controller
             $rate = CurrencyService::forceRefresh($from, $to);
 
             if ($rate !== null) {
+                $this->logActivity('refreshed',
+                    auth('admin')->user()->name . " refreshed exchange rate: 1 {$from} = ₦" . number_format($rate, 2) . " NGN",
+                    'ExchangeRate', null
+                );
+
                 return back()->with('success', "Rate refreshed: 1 {$from} = ₦" . number_format($rate, 2) . " NGN");
             }
+
+            $this->logActivity('refresh_failed',
+                auth('admin')->user()->name . " failed to refresh rate: {$from} → {$to}",
+                'ExchangeRate', null
+            );
 
             return back()->with('error', "Both APIs failed for {$from} → {$to}. Check your internet connection or try again.");
 
         } catch (\Exception $e) {
+            $this->logActivity('refresh_error',
+                auth('admin')->user()->name . " error refreshing rate {$from} → {$to}: " . $e->getMessage(),
+                'ExchangeRate', null
+            );
+
             return back()->with('error', $e->getMessage());
         }
     }
 
-    /**
-     * Refresh all rates for currently configured providers.
-     */
     public function refreshAll()
     {
         $currencies = Provider::active()
@@ -60,6 +70,15 @@ class ExchangeRateController extends Controller
             ->unique()
             ->values()
             ->all();
+
+        if (empty($currencies)) {
+            $this->logActivity('refresh_all_skipped',
+                auth('admin')->user()->name . ' attempted refresh all — no non-NGN providers found',
+                'ExchangeRate', null
+            );
+
+            return back()->with('info', 'No non-NGN providers found. Nothing to refresh.');
+        }
 
         $results  = [];
         $failures = 0;
@@ -74,11 +93,14 @@ class ExchangeRateController extends Controller
             }
         }
 
-        if (empty($currencies)) {
-            return back()->with('info', 'No non-NGN providers found. Nothing to refresh.');
-        }
-
         $message = implode(' | ', $results);
+        $total   = count($currencies);
+        $success = $total - $failures;
+
+        $this->logActivity('refresh_all',
+            auth('admin')->user()->name . " refreshed all exchange rates — {$success}/{$total} succeeded: {$message}",
+            'ExchangeRate', null
+        );
 
         return $failures === 0
             ? back()->with('success', "All rates refreshed: {$message}")

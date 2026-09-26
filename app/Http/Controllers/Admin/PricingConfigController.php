@@ -1,13 +1,14 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
 use App\Http\Controllers\Controller;
+use App\Traits\LogsAdminActivity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 
 class PricingConfigController extends Controller
 {
+    use LogsAdminActivity;
+
     protected $configPath;
 
     public function __construct()
@@ -26,13 +27,15 @@ class PricingConfigController extends Controller
     {
         $this->authorize();
         $pricing = config('pricing');
+
+        $this->logActivity('viewed', auth('admin')->user()->name . ' viewed pricing configuration', 'PricingConfig', null);
+
         return view('admin.settings.pricing', compact('pricing'));
     }
 
     public function update(Request $request)
     {
         $this->authorize();
-
         $request->validate([
             'default_markup'        => 'required|numeric|min:0|max:100',
             'minimum_markup'        => 'required|numeric|min:0|max:100',
@@ -49,6 +52,14 @@ class PricingConfigController extends Controller
 
         $current = config('pricing');
 
+        $old = [
+            'default_markup'  => $current['default_markup'],
+            'minimum_markup'  => $current['minimum_markup'],
+            'maximum_markup'  => $current['maximum_markup'],
+            'currency_buffer' => $current['currency_buffer'],
+            'round_prices'    => $current['round_prices'],
+        ];
+
         $current['default_markup']  = (float) $request->default_markup;
         $current['minimum_markup']  = (float) $request->minimum_markup;
         $current['maximum_markup']  = (float) $request->maximum_markup;
@@ -60,13 +71,11 @@ class PricingConfigController extends Controller
                 $current['service_type_markup'][$key] = (float) $val;
             }
         }
-
         foreach ($request->platform_markup as $key => $val) {
             if (isset($current['platform_markup'][$key])) {
                 $current['platform_markup'][$key] = (float) $val;
             }
         }
-
         foreach ($request->combined_markup as $key => $val) {
             if (isset($current['combined_markup'][$key])) {
                 $current['combined_markup'][$key] = (float) $val;
@@ -74,13 +83,23 @@ class PricingConfigController extends Controller
         }
 
         $this->writeConfig($current);
-
         Artisan::call('config:clear');
+
+        $this->logUpdated('PricingConfig', null,
+            auth('admin')->user()->name . ' updated pricing configuration',
+            [
+                'default_markup'  => ['old' => $old['default_markup'],  'new' => $current['default_markup']],
+                'minimum_markup'  => ['old' => $old['minimum_markup'],  'new' => $current['minimum_markup']],
+                'maximum_markup'  => ['old' => $old['maximum_markup'],  'new' => $current['maximum_markup']],
+                'currency_buffer' => ['old' => $old['currency_buffer'], 'new' => $current['currency_buffer']],
+                'round_prices'    => ['old' => $old['round_prices'],    'new' => $current['round_prices']],
+            ]
+        );
 
         return redirect()->back()
             ->with('success', 'Pricing configuration updated successfully!');
     }
-
+    
     protected function writeConfig(array $config)
     {
         $content = "<?php\n\nreturn " . $this->varExport($config) . ";\n";

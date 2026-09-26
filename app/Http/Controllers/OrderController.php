@@ -10,14 +10,17 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use App\Notifications\OrderPlaced;
-
+use App\Services\TikTokEventService;
+ 
 class OrderController extends Controller
 {
     protected ProviderService $providerService;
+    protected TikTokEventService $tiktokEventService;
 
-    public function __construct(ProviderService $providerService)
+    public function __construct(ProviderService $providerService, TikTokEventService $tiktokEventService)
     {
         $this->providerService = $providerService;
+        $this->tiktokEventService = $tiktokEventService;
     }
 
     // ─── New Order Form ───────────────────────────────────────────────────────
@@ -175,19 +178,22 @@ class OrderController extends Controller
         }
 
         // ── 4. Balance check ────────────────────────────────────────────────
-        if ($user->balance < $charge) {
-            $this->logOrderAction(
-                'order_failed', $orderReference, $charge, 'failed',
-                'Insufficient wallet balance',
-                ['balance' => $user->balance, 'required' => $charge],
-                null, 'Insufficient funds'
-            );
 
-            return redirect()->back()->with('alert', [
-                'type'    => 'error',
-                'message' => 'Insufficient wallet balance.',
-            ]);
-        }
+        // $user = $user->fresh();
+
+        // if ($user->balance < $charge) {
+        //     $this->logOrderAction(
+        //         'order_failed', $orderReference, $charge, 'failed',
+        //         'Insufficient wallet balance',
+        //         ['balance' => $user->balance, 'required' => $charge],
+        //         null, 'Insufficient funds'
+        //     );
+
+        //     return redirect()->back()->with('alert', [
+        //         'type'    => 'error',
+        //         'message' => 'Insufficient wallet balance - 4.',
+        //     ]);
+        // }
 
         // ── 5. Main transaction ─────────────────────────────────────────────
         try {
@@ -196,6 +202,8 @@ class OrderController extends Controller
                 $user, $charge, $orderReference,
                 'Order Debit', "Order for: {$request->service_name}"
             );
+
+            $user = $user->fresh();
 
             $this->logOrderAction(
                 'wallet_debited', $orderReference, $charge, 'success',
@@ -248,6 +256,14 @@ class OrderController extends Controller
                     ],
                     $apiResponse
                 );
+
+                // ── Send TikTok Purchase Event────────────────
+                try {
+                    $this->tiktokEventService->sendPurchaseEvent($order, $user, $request);
+                } catch (\Exception $e) {
+                    \Log::error('TikTok event failed but order completed: ' . $e->getMessage());
+                }
+
 
                 try {
                     $user->notify(new OrderPlaced($order));

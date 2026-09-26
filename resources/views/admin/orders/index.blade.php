@@ -15,7 +15,7 @@
                     <li class="breadcrumb-item">Orders</li>
                 </ul>
             </div>
-        </div>
+        </div> 
 
         <div class="main-content">
 
@@ -32,150 +32,159 @@
                 </div>
             @endif
 
-            <!-- Statistics Cards -->
-            <div class="row mb-4 mt-4">
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Total Orders</div>
-                                    <div class="fs-4 fw-bold text-dark">{{ number_format($totalOrders) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-primary text-primary">
-                                    <i class="feather-shopping-cart"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Pending</div>
-                                    <div class="fs-4 fw-bold text-warning">{{ number_format($pendingOrders) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-warning text-warning">
-                                    <i class="feather-clock"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Processing</div>
-                                    <div class="fs-4 fw-bold text-info">{{ number_format($processingOrders) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-info text-info">
-                                    <i class="feather-loader"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Completed</div>
-                                    <div class="fs-4 fw-bold text-success">{{ number_format($completedOrders) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-success text-success">
-                                    <i class="feather-check-circle"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Cancelled</div>
-                                    <div class="fs-4 fw-bold text-danger">{{ number_format($cancelledOrders) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-danger text-danger">
-                                    <i class="feather-x-circle"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @if(!auth('admin')->user()->isSupport())
-                <div class="col-xxl-2 col-md-4 col-6">
-                    <div class="card stretch stretch-full">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <div class="fw-bold mb-1">Revenue (Completed)</div>
-                                    <div class="fs-4 fw-bold text-primary">₦{{ number_format($totalRevenue, 0) }}</div>
-                                </div>
-                                <div class="avatar-text avatar-lg bg-soft-primary text-primary">
-                                    <i class="feather-dollar-sign"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-            </div>
+        @php
+        if (!function_exists('shortNum')) {
+            function shortNum($n) {
+                if ($n >= 1000000) return '₦' . number_format($n / 1000000, 1) . 'M';
+                if ($n >= 1000)    return '₦' . number_format($n / 1000, 1) . 'K';
+                return '₦' . number_format($n, 0);
+            }
+        }
+        @endphp
 
+        <div class="row mb-4 mt-4">
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Total Orders</div>
+                                <div class="fs-4 fw-bold text-dark">{{ number_format($totalOrders) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-primary text-primary">
+                                <i class="feather-shopping-cart"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Pending</div>
+                                <div class="fs-4 fw-bold text-warning">{{ number_format($pendingOrders) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-warning text-warning">
+                                <i class="feather-clock"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Processing</div>
+                                <div class="fs-4 fw-bold text-info">{{ number_format($processingOrders) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-info text-info">
+                                <i class="feather-loader"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Completed</div>
+                                <div class="fs-4 fw-bold text-success">{{ number_format($completedOrders) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-success text-success">
+                                <i class="feather-check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Cancelled</div>
+                                <div class="fs-4 fw-bold text-danger">{{ number_format($cancelledOrders) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-danger text-danger">
+                                <i class="feather-x-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             @if(!auth('admin')->user()->isSupport())
-            <!-- Profit Card -->
-            <div class="row mb-4">
-                <div class="col-12">
-                    <div class="card bg-gradient-primary text-dark">
-                        <div class="card-body">
-                            <div class="row align-items-center">
-                                <div class="col-md-8">
-                                    <h5 class="text-dark mb-1">
-                                        <i class="feather-trending-up me-2"></i>
-                                        @if(request('date_from') || request('date_to'))
-                                            Profit (Filtered Period)
-                                        @else
-                                            Profit ({{ now()->format('F Y') }})
-                                        @endif
-                                    </h5>
-                                    <p class="text-dark-50 mb-0">
-                                        @if(request('date_from') && request('date_to'))
-                                            {{ \Carbon\Carbon::parse(request('date_from'))->format('M d, Y') }} -
-                                            {{ \Carbon\Carbon::parse(request('date_to'))->format('M d, Y') }}
-                                        @else
-                                            Current month — revenue minus API costs
-                                        @endif
-                                    </p>
-                                </div>
-                                <div class="col-md-4 text-end">
-                                    @php
-                                        $profitQuery = \App\Models\Order::query()->where('status', 'completed');
-                                        if(request('date_from')) $profitQuery->whereDate('created_at', '>=', request('date_from'));
-                                        elseif(!request('date_to')) $profitQuery->whereMonth('created_at', now()->month)->whereYear('created_at', now()->year);
-                                        if(request('date_to')) $profitQuery->whereDate('created_at', '<=', request('date_to'));
-                                        if(request('provider_id')) $profitQuery->where('provider_id', request('provider_id'));
-                                        if(request('search')) {
-                                            $s = request('search');
-                                            $profitQuery->where(fn($q) => $q->where('id','like',"%$s%")->orWhere('service_name','like',"%$s%"));
-                                        }
-                                        $allOrders = $profitQuery->get();
-                                        $totalProfit = $allOrders->sum(fn($o) => $o->profit ?? \App\Services\PricingService::calculateProfit($o->charge, $o->quantity, $o->service_name));
-                                    @endphp
-                                    <h2 class="text-dark mb-0">₦{{ number_format($totalProfit, 2) }}</h2>
-                                    <small class="text-dark-50">{{ number_format($allOrders->count()) }} completed orders</small>
-                                </div>
+            <div class="col-xxl-2 col-md-4 col-6">
+                <div class="card stretch stretch-full">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="fw-bold mb-1">Revenue (Completed)</div>
+                                <div class="fs-4 fw-bold text-primary">{{ shortNum($totalRevenue) }}</div>
+                            </div>
+                            <div class="avatar-text avatar-lg bg-soft-primary text-primary">
+                                <i class="feather-dollar-sign"></i>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             @endif
+        </div>
+
+        @if(!auth('admin')->user()->isSupport())
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card bg-gradient-primary text-dark">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="text-dark mb-1">
+                                    <i class="feather-trending-up me-2"></i>
+                                    @if(request('date_from') || request('date_to'))
+                                        Profit (Filtered Period)
+                                    @else
+                                        Profit ({{ now()->format('F Y') }})
+                                    @endif
+                                </h5>
+                                <p class="text-dark-50 mb-0">
+                                    @if(request('date_from') && request('date_to'))
+                                        {{ \Carbon\Carbon::parse(request('date_from'))->format('M d, Y') }} -
+                                        {{ \Carbon\Carbon::parse(request('date_to'))->format('M d, Y') }}
+                                    @else
+                                        Current month — revenue minus API costs
+                                    @endif
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                @php
+                                    $profitQuery = \App\Models\Order::query()->where('status', 'completed');
+                                    if(request('date_from')) $profitQuery->whereDate('created_at', '>=', request('date_from'));
+                                    elseif(!request('date_to')) $profitQuery->whereMonth('created_at', now()->month)->whereYear('created_at', now()->year);
+                                    if(request('date_to')) $profitQuery->whereDate('created_at', '<=', request('date_to'));
+                                    if(request('provider_id')) $profitQuery->where('provider_id', request('provider_id'));
+                                    if(request('search')) {
+                                        $s = request('search');
+                                        $profitQuery->where(fn($q) => $q->where('id','like',"%$s%")->orWhere('service_name','like',"%$s%"));
+                                    }
+                                    $allOrders   = $profitQuery->get();
+                                    $totalProfit = $allOrders->sum(fn($o) => $o->profit ?? \App\Services\PricingService::calculateProfit($o->charge, $o->quantity, $o->service_name));
+                                @endphp
+                                <h2 class="text-dark mb-0">{{ shortNum($totalProfit) }}</h2>
+                                <small class="text-dark-50">{{ number_format($allOrders->count()) }} completed orders</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endif
+
 
             <!-- Orders Table -->
             <div class="card">

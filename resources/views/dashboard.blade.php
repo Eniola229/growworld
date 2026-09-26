@@ -13,6 +13,11 @@
                         <li class="breadcrumb-item">Home</li>
                         <li class="breadcrumb-item">Dashboard</li>
                     </ul>
+                </div> 
+                <div class="page-header-right ms-auto">
+                    <a href="{{ route('order.create') }}" class="btn btn-primary">
+                        <i class="feather-plus me-2"></i> New Order
+                    </a>
                 </div>
             </div>
             <!-- [ page-header ] end -->
@@ -170,68 +175,72 @@
                                 <h5 class="card-title">Latest Orders</h5>
                                 <a href="{{ route('orders.index') }}" class="btn btn-sm btn-primary float-end">View All</a>
                             </div>
-                            <div class="card-body custom-card-action p-0">
-                                <div class="table-responsive">
-                                    <table class="table table-hover mb-0">
-                                        <thead>
-                                            <tr class="border-b">
-                                                <th>Service</th>
-                                                <th>Link</th>
-                                                <th>Quantity</th>
-                                                <th>Date</th>
-                                                <th>Status</th>
-                                                <th class="text-end">Charge</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse($recentOrders as $order)
-                                                <tr>
-                                                    <td>{{ $order->service_name }}</td>
-                                                    <td>
-                                                        <a href="{{ $order->link }}" target="_blank" class="text-truncate d-block" style="max-width: 150px;">
-                                                            {{ Str::limit($order->link, 20) }}
-                                                        </a>
-                                                    </td>
-                                                    <td>{{ number_format($order->quantity) }}</td>
-                                                    <td>{{ $order->created_at->format('M d, Y') }}</td>
-                                                    <td>
-                                                        @if($order->status == 'completed')
-                                                            <span class="badge bg-soft-success text-success">
-                                                                <i class="feather-check-circle me-1"></i> Completed
-                                                            </span>
-                                                        @elseif($order->status == 'processing')
-                                                            <span class="badge bg-soft-info text-info">
-                                                                <i class="feather-loader me-1"></i> In Progress
-                                                            </span>
-                                                        @elseif($order->status == 'pending')
-                                                            <span class="badge bg-soft-warning text-warning">
-                                                                <i class="feather-clock me-1"></i> Pending
-                                                            </span>
-                                                        @elseif($order->status == 'partial')
-                                                            <span class="badge bg-soft-primary text-primary">
-                                                                <i class="feather-pie-chart me-1"></i> Partial
-                                                            </span>
-                                                        @elseif($order->status == 'cancelled')
-                                                            <span class="badge bg-soft-danger text-danger">
-                                                                <i class="feather-x-circle me-1"></i> Cancelled
-                                                            </span>
-                                                        @else
-                                                            <span class="badge bg-soft-secondary text-secondary">{{ ucfirst($order->status) }}</span>
-                                                        @endif
-                                                    </td>
-                                                    <td class="text-end">₦{{ number_format($order->charge, 2) }}</td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="6" class="text-center py-4 text-muted">
-                                                        No orders found. 
-                                                        <a href="{{ route('order.create') }}" class="fw-bold text-primary">Place an Order</a>
-                                                    </td>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
+                            <div class="card-body p-3">
+                                @php
+                                    $statusMeta = [
+                                        'completed'  => ['badge' => 'bg-soft-success text-success', 'icon' => 'feather-check-circle', 'label' => 'Completed'],
+                                        'processing' => ['badge' => 'bg-soft-info text-info',        'icon' => 'feather-loader',        'label' => 'In Progress'],
+                                        'pending'    => ['badge' => 'bg-soft-warning text-warning',  'icon' => 'feather-clock',         'label' => 'Pending'],
+                                        'partial'    => ['badge' => 'bg-soft-primary text-primary',  'icon' => 'feather-pie-chart',     'label' => 'Partial'],
+                                        'cancelled'  => ['badge' => 'bg-soft-danger text-danger',    'icon' => 'feather-x-circle',      'label' => 'Cancelled'],
+                                    ];
+                                @endphp
+
+                                @forelse($recentOrders as $order)
+                                    @php
+                                        $meta = $statusMeta[$order->status] ?? ['badge' => 'bg-soft-secondary text-secondary', 'icon' => 'feather-circle', 'label' => ucfirst($order->status)];
+                                    @endphp
+                                    <div class="card border mb-2">
+                                        <div class="card-body p-3">
+                                            <div class="row align-items-center g-3">
+
+                                                <div class="col-lg-3 col-md-4 col-6">
+                                                    <div class="fs-11 text-muted mb-1">Service</div>
+                                                    <div class="fw-semibold text-truncate-1-line">{{ $order->service_name }}</div>
+                                                </div>
+
+                                                <div class="col-lg-3 col-md-5 col-6">
+                                                    <div class="fs-11 text-muted mb-1">Link</div>
+                                                    <a href="{{ $order->link }}" target="_blank" class="text-truncate d-block" style="max-width: 180px;">
+                                                        {{ Str::limit($order->link, 24) }}
+                                                    </a>
+                                                </div>
+
+                                                <div class="col-lg-1 col-md-3 col-4">
+                                                    <div class="fs-11 text-muted mb-1">Quantity</div>
+                                                    <div class="fw-semibold">{{ number_format($order->quantity) }}</div>
+                                                </div>
+
+                                                <div class="col-lg-2 col-md-3 col-4">
+                                                    <div class="fs-11 text-muted mb-1">Date</div>
+                                                    <div class="fs-12">{{ $order->created_at->format('M d, Y') }}</div>
+                                                </div>
+
+                                                <div class="col-lg-1 col-md-3 col-4">
+                                                    <div class="fs-11 text-muted mb-1">Status</div>
+                                                    <span class="badge {{ $meta['badge'] }}">
+                                                        <i class="{{ $meta['icon'] }} me-1"></i> {{ $meta['label'] }}
+                                                    </span>
+                                                </div>
+
+                                                <div class="col-lg-2 col-md-4 col-6 ms-md-auto text-md-end">
+                                                    <div class="fs-11 text-muted mb-1">Charge</div>
+                                                    <div class="fw-semibold">₦{{ number_format($order->charge, 2) }}</div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="text-center py-4 text-muted">
+                                        No orders found.
+                                        <div class="mt-3">
+                                            <a href="{{ route('order.create') }}" class="btn btn-primary btn-lg">
+                                                <i class="feather-plus me-2"></i> New Order
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>
@@ -243,7 +252,7 @@
                             <div class="card-body">
                                 <h5 class="card-title mb-4">Total Spent</h5>
                                 <h2 class="display-6 fw-bold text-dark mb-3">₦{{ number_format($totalSpent, 2) }}</h2>
-                                <p class="text-muted mb-4">Lifetime spending on Virextra.com</p>
+                                <p class="text-muted mb-4">Lifetime spending</p>
                                 
                                 <hr class="border-dashed my-4">
                                 

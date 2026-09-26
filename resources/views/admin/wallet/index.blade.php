@@ -34,8 +34,17 @@
             </div>
         @endif
 
+        @php
+        if (!function_exists('shortNum')) {
+            function shortNum($n) {
+                if ($n >= 1000000) return '₦' . number_format($n / 1000000, 1) . 'M';
+                if ($n >= 1000)    return '₦' . number_format($n / 1000, 1) . 'K';
+                return '₦' . number_format($n, 0);
+            }
+        }
+        @endphp
+
         @if(!auth('admin')->user()->isSupport())
-        <!-- Statistics Cards -->
         <div class="row mb-4 mt-4">
             <div class="col-md-6 col-lg-2">
                 <div class="card">
@@ -73,7 +82,7 @@
                 <div class="card">
                     <div class="card-body">
                         <h6 class="text-muted mb-2 fs-11">Pending Amount</h6>
-                        <h3 class="mb-0 text-warning">₦{{ number_format($pendingAmount, 0) }}</h3>
+                        <h3 class="mb-0 text-warning">{{ shortNum($pendingAmount) }}</h3>
                     </div>
                 </div>
             </div>
@@ -81,20 +90,19 @@
                 <div class="card">
                     <div class="card-body">
                         <h6 class="text-muted mb-2 fs-11">Completed Amount</h6>
-                        <h3 class="mb-0 text-success">₦{{ number_format($completedAmount, 0) }}</h3>
+                        <h3 class="mb-0 text-success">{{ shortNum($completedAmount) }}</h3>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Pending Deposits Alert -->
         @if($pendingDeposits > 0)
         <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
             <i class="feather-alert-circle me-3 fs-4"></i>
             <div class="flex-grow-1">
                 <h6 class="mb-1 fw-bold">Pending Deposits Alert</h6>
-                <p class="mb-0">You have <strong>{{ $pendingDeposits }}</strong> pending deposits totaling 
-                    <strong>₦{{ number_format($pendingAmount, 2) }}</strong> waiting for approval.</p>
+                <p class="mb-0">You have <strong>{{ $pendingDeposits }}</strong> pending deposits totaling
+                    <strong>{{ shortNum($pendingAmount) }}</strong> waiting for approval.</p>
             </div>
             <a href="{{ route('admin.wallet.index', ['status' => 'pending']) }}" class="btn btn-sm btn-warning">
                 Review Now
