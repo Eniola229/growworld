@@ -5,39 +5,43 @@ namespace App\Http\Middleware;
 use App\Models\Reseller;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 
 class ResolveResellerSubdomain
 {
     public function handle(Request $request, Closure $next)
     {
-        $host       = str_replace(':8000', '', $request->getHost());
-        $baseDomain = config('app.base_dorimartmain', 'virextra.com');
+        $host       = strtolower(str_replace(':8000', '', $request->getHost()));
+        $baseDomain = strtolower(config('app.base_domain', 'growworld.shop'));
 
-        // On localhost or main domain, skip reseller resolution entirely
-        if ($host === 'localhost' || $host === $baseDomain) {
+        // On localhost, the main domain or www, skip reseller resolution entirely
+        if ($host === 'localhost' || $host === $baseDomain || $host === 'www.' . $baseDomain) {
             return $next($request);
         }
 
         $reseller = null;
 
-        // Subdomain: acme.virextra.com
+        // Subdomain: acme.growworld.shop
         if (str_ends_with($host, '.' . $baseDomain)) {
-            $subdomain = str_replace('.' . $baseDomain, '', $host);
-            $reseller  = \App\Models\Reseller::where('subdomain', $subdomain)
+            $subdomain = substr($host, 0, -strlen('.' . $baseDomain));
+            $reseller  = Reseller::where('subdomain', $subdomain)
                              ->where('status', 'active')
                              ->first();
         } else {
             // Fully custom domain: panel.acme.ng
-            $reseller = \App\Models\Reseller::where('custom_domain', $host)
+            $reseller = Reseller::where('custom_domain', $host)
                              ->where('status', 'active')
                              ->first();
         }
 
         if ($reseller) {
             app()->instance('current_reseller', $reseller);
-            \Illuminate\Support\Facades\View::share('currentReseller', $reseller);
+            View::share('currentReseller', $reseller);
             $request->attributes->set('reseller', $reseller);
+
+            // Automatically inject {subdomain} into every route() call
+            URL::defaults(['subdomain' => $reseller->subdomain]);
         }
 
         return $next($request);

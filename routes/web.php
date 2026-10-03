@@ -3,15 +3,22 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WalletController;
-use App\Http\Controllers\DashboardController; 
-use App\Http\Controllers\OrderController; 
-use App\Http\Controllers\SupportController; 
-use App\Http\Controllers\ReferralController; 
-use App\Http\Controllers\ApiKeyController; 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\SupportController;
+use App\Http\Controllers\ReferralController;
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\ResellerPanelController;
 use App\Http\Controllers\ResellerServiceController;
-use App\Http\Controllers\Reseller;
- 
+use App\Http\Middleware\ResolveResellerSubdomain;
+
+// RESELLER SUBDOMAIN ROUTES - Must come first
+Route::domain('{subdomain}.' . config('app.base_domain', 'growworld.shop'))
+    ->where(['subdomain' => '(?!www\.)[a-z0-9-]+'])
+    ->middleware([ResolveResellerSubdomain::class])
+    ->group(function () {
+        require base_path('routes/reseller.php');
+    });
 
 Route::get('/', function () {
     return view('welcome');
@@ -46,14 +53,14 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders/new', [OrderController::class, 'create'])->name('order.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
-    
+
     // Order History
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    
+
     // Order Status & Management
     Route::get('/orders/{order}/check-status', [OrderController::class, 'checkStatus'])
         ->name('orders.check-status');
-    
+
     Route::post('/orders/{order}/request-refill', [OrderController::class, 'requestRefill'])
         ->name('order.request-refill');
 
@@ -64,7 +71,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/store', [SupportController::class, 'store'])->name('store');
         Route::get('/{id}', [SupportController::class, 'show'])->name('show');
         Route::post('/{id}/reply', [SupportController::class, 'reply'])->name('reply');
-        
+
         // AJAX route for fetching messages
         Route::get('/{id}/fetch-messages', [SupportController::class, 'fetchMessages'])->name('fetch-messages');
     });
@@ -88,24 +95,22 @@ Route::middleware('auth')->group(function () {
         return redirect()->back();
     })->name('notifications.mark.read');
 
-        // Reseller Panel Management (user creates/manages their own panel)
+    // Reseller Panel Management (user creates/manages their own panel)
     Route::prefix('reseller-panel')->name('reseller-panel.')->group(function () {
-        Route::get('/',        [ResellerPanelController::class, 'index'])->name('index');
-        Route::get('/create',  [ResellerPanelController::class, 'create'])->name('create');
-         Route::get('/services', [ResellerServiceController::class, 'services'])->name('services');
+        Route::get('/', [ResellerPanelController::class, 'index'])->name('index');
+        Route::get('/create', [ResellerPanelController::class, 'create'])->name('create');
+        Route::get('/services', [ResellerServiceController::class, 'services'])->name('services');
         Route::post('/services', [ResellerServiceController::class, 'updateServiceMarkup'])->name('services.update');
         Route::post('/create', [ResellerPanelController::class, 'store'])->name('store');
         Route::post('/update', [ResellerPanelController::class, 'update'])->name('update');
-        Route::put('/reseller-panel/domain', [ResellerPanelController::class, 'updateDomain'])->name('update-domain');
-        Route::get('/reseller-panel/verify-domain', [ResellerPanelController::class, 'verifyDomain'])->name('verify-domain');
+        Route::put('/domain', [ResellerPanelController::class, 'updateDomain'])->name('update-domain');
+        Route::get('/verify-domain', [ResellerPanelController::class, 'verifyDomain'])->name('verify-domain');
     });
 
     Route::get('/api-access', [ApiKeyController::class, 'index'])->name('api.index');
     Route::post('/api-access/generate', [ApiKeyController::class, 'generate'])->name('api.generate');
     Route::post('/api-access/{apiKey}/toggle', [ApiKeyController::class, 'toggle'])->name('api.toggle');
     Route::delete('/api-access/{apiKey}', [ApiKeyController::class, 'destroy'])->name('api.destroy');
-
 });
-
 
 require __DIR__.'/auth.php';
